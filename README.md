@@ -1,7 +1,7 @@
 <!-- esp32-S3-ws4-boat v1.1.0 -->
 # esp32-S3-ws4-boat
 
-**Version 1.0.0** - the first release. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+**Version 1.1.0** - the power button, the charger's status line and a safer battery mode. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 [![CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE.md) Free for non-commercial use - see [License](#license). Written with the help of Claude (Anthropic's AI).
 
@@ -21,6 +21,15 @@ left out, NMEA 2000 was added.
 
 > **NMEA 2000 is not yet tested on the boat.** The screens below are rendered by the
 > firmware's own UI code on a PC with example data (see `tools/screenshots`), not photos.
+
+## What's new in 1.1
+
+- **Power button**: a double press switches the board off, a single press wakes the screen. See [Power and battery](#power-and-battery).
+- **Charger status**: the board reads the charger chip's status line, so a board that is charging is never taken for one running on its battery. Shown under Settings → Device → Power.
+- **Truly off when the battery is empty**: the battery power is switched off, instead of the board lying asleep and draining the cell.
+- **Probe card** (Settings → Device → SD card) can no longer switch off a board that runs on its battery.
+- **Touch check at start**: if the touch controller comes up without its configuration (a known quirk of this board), it is reset again.
+- Since 1.0: up to 5 remembered WiFi networks, WiFi channels 12 and 13, Settings cards that fold, and a quicker switch to battery mode.
 
 ## Screens
 
@@ -135,7 +144,14 @@ choice, tank names and limits included, so back up to the card first.
 **Starting screen**: a name in large letters ("BOAT" by default, "BÅT" in Swedish) while the
 board starts, in the size, colour and for the number of seconds you choose (0 skips it).
 
-**Running on the onboard battery**: with a LiPo in the board's connector and "Keep running on
+**Screen saver**: after 30 s without touch, a 96-pixel clock and the battery state of charge
+on a dimmed screen - **except while the Engine tab is shown or an alarm is not yet
+acknowledged** (`ENG_KEEP_AWAKE` in `n2k_config.h`). A tap wakes it. The weather is not fetched
+while it shows.
+
+## Power and battery
+
+**Running on the onboard battery:** with a LiPo in the board's connector and "Keep running on
 the battery" switched on under Settings → Device → Power, losing external power turns the
 display into a local instrument: WiFi off, Bluetooth listening once every 6 minutes, the screen dimmed until touched. At the
 threshold you set (20% by default) it closes the log, unmounts the card and switches the
@@ -143,12 +159,22 @@ battery power off. The charger's own status line tells the board when it is char
 
 **The power button** (BAT_PWR, on the side): on battery it switches the board on. A **double press**
 switches it off: on battery the power is cut, on USB power the board sleeps until the button is
-pressed again. A single press wakes the screen.
+pressed again. A single press wakes the screen. (From Waveshare's V4.0 schematic: the battery
+reaches the board only while this button is held or the CH32 chip holds `SYS_EN` high, which the
+firmware does from the moment it starts.)
 
-**Screen saver**: after 30 s without touch, a 96-pixel clock and the battery state of charge
-on a dimmed screen - **except while the Engine tab is shown or an alarm is not yet
-acknowledged** (`ENG_KEEP_AWAKE` in `n2k_config.h`). A tap wakes it. The weather is not fetched
-while it shows.
+**How the board knows** it has lost external power: the USB connection goes away, or the cell
+voltage falls (more than 0.12 V within a minute, or below 4.05 V), but never while the charger
+says it is charging. It goes back to normal when USB returns, the charger starts charging or the
+voltage rises again. The `BATT:` lines in the log show the voltage, `USB=`, `charger=` and
+`key=` (the power button): the place to look if it ever switches at the wrong moment.
+
+**Shut down** (Settings → Device → System) puts the board to sleep with the backlight off; the
+reset button starts it again. On battery, a double press on the power button is better: it cuts
+the battery power completely.
+
+**The red LED** on the back is wired straight to the 3.3 V supply, so it is lit whenever the
+board has power. The firmware can't switch it off.
 
 ## Language
 
@@ -256,10 +282,10 @@ In `lv_conf.h`:
 
 The version is `FW_VERSION` in `app.h`. It is shown under Settings → Device → About, on the
 web page and in the first log line, and every file carries it on its first line as a comment
-(`// esp32-S3-ws4-boat v1.0.0`). To change it everywhere at once:
+(`// esp32-S3-ws4-boat v1.1.0`). To change it everywhere at once:
 
 ```
-python3 tools/set_version.py 1.0.1
+python3 tools/set_version.py 1.1.1
 ```
 
 Versions are numbered **1.MINOR.PATCH**: fixes raise the last number (1.0.1, 1.0.2 ...),
@@ -340,7 +366,8 @@ Flat folder: `app.h` holds shared configuration, types and declarations; each `.
 
 ## Hardware notes
 
-- **TF card**: on the V4 board the slot works over **SPI** (SCK GPIO2, MOSI GPIO1, MISO GPIO4), with chip select handled on the board. Waveshare's own `10_LVGL_SD` example uses SD_MMC and does not work on this revision (error `0x107`, `send_op_cond` timeout). Settings → SD card → **Probe card** tries both bus modes, both expander direction values and every bit, and logs what works. If the card stops mounting after a software restart, a power cycle brings it back.
+- **TF card**: on the V4 board the slot works over **SPI** (SCK GPIO2, MOSI GPIO1, MISO GPIO4), with chip select handled on the board. Waveshare's own `10_LVGL_SD` example uses SD_MMC and does not work on this revision (error `0x107`, `send_op_cond` timeout). Settings → SD card → **Probe card** tries both bus modes, both expander direction values and every bit, and logs what works. If the card stops mounting after a software restart, a power cycle brings it back. Probing never touches EXIO5 (`SYS_EN`), which keeps the battery power switched on.
+- **Power** (from Waveshare's V4.0 schematic, details in [BOARD_NOTES.md](BOARD_NOTES.md)): the charger is an ETA6098 whose status line reaches the CH32V003 as EXIO0, the power button can be read on GPIO16, and EXIO5 (`SYS_EN`) holds the battery power on. The red LED is hard-wired to 3.3 V.
 - **CAN / NMEA 2000:** TX = GPIO6, RX = GPIO0 (Waveshare V4.0 hardware reference).
   NET-H → CAN-H, NET-L → CAN-L, common ground with the boat's 12 V. Do **not** switch on the
   board's 120 Ω termination: an N2K backbone is already terminated. The display only listens
@@ -361,6 +388,10 @@ Flat folder: `app.h` holds shared configuration, types and declarations; each `.
 | Weather or city lookup fails | Switch on the serial monitor (Settings → Device → Debug) and look for the `HTTP` and `Internal heap` lines |
 | Victron "Wrong key" / "No signal" | Key mistyped / out of range or Instant readout off |
 | Boxes instead of letters | Å, Ä, Ö show only while a language other than English is chosen |
+| Board switches off soon after USB is unplugged | The LiPo is nearly empty, or "Keep running on the battery" is off (Settings → Device → Power). The `BATT:` log lines show the voltage and what the charger says |
+| WiFi scan finds no networks, or not yours | A network on channel 12 or 13 needs `WIFI_COUNTRY` in `app.h` to allow it ("SE" gives channels 1–13). Otherwise tap Scan again: the scan now drops a failing connection attempt first |
+| Touch does not respond after a start | Restart. The boot log shows `GT911 ... (empty)` when the touch controller came up without its configuration; the firmware resets it up to twice |
+| Red LED on the back always lit | Normal: it is wired to the power supply and can't be switched off |
 
 ## Credits
 
