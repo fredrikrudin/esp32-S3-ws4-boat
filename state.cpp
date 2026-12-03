@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.2.0
+// esp32-S3-ws4-boat v1.2.1
 /* Shared state, settings loading and small helpers */
 #include "app.h"
 
@@ -82,6 +82,7 @@ void load_cfg() {
   if (!splash_cfg.text[0]) strlcpy(splash_cfg.text, "BOAT", sizeof(splash_cfg.text));
 
   feat_battmode = prefs.getUChar("battmode", 1);  // on: a board without a cell is not affected
+  feat_perflog = prefs.getBool("perflog", false);  // Settings -> Device -> Debug
   batt_shutdown_pct = constrain(prefs.getUChar("battpct", 20), 5, 60);
 
   scan_interval_s = constrain(prefs.getUShort("scan_s", SCAN_MIN_S), SCAN_MIN_S, SCAN_MAX_S);  // "scanint" (1-10 s) is no longer read

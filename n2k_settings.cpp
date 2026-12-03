@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.2.0
+// esp32-S3-ws4-boat v1.2.1
 // n2k_settings.cpp
 #include <Preferences.h>
 #include "n2k_settings.h"

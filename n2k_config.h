@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.2.0
+// esp32-S3-ws4-boat v1.2.1
 // n2k_config.h - NMEA 2000 configuration for esp32-S3-ws4-boat
 // Everything you normally want to change for your own boat is in this file.
 #pragma once
