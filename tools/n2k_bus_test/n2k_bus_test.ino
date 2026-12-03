@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.1.0
+// esp32-S3-ws4-boat v1.2.0
 // n2k_bus_test.ino - NMEA 2000 bus test for the Waveshare ESP32-S3-Touch-LCD-4 V4
 //
 // Standalone: no display, no LVGL. Verifies wiring, CAN pins and what the boat sends.

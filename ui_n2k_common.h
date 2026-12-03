@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.1.0
+// esp32-S3-ws4-boat v1.2.0
 // ui_n2k_common.h - shared tile widget, fonts and colours for the N2K tabs (LVGL 8.x)
 #pragma once
 #include "app.h"  // tr() and the translating LVGL wrappers, ui_font()

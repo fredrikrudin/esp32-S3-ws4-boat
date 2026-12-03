@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.1.0
+// esp32-S3-ws4-boat v1.2.0
 // n2k_data.cpp
 #include "n2k_data.h"
 #define N_(s) s  // marks text for translation (tools/i18n.py); it is translated where it is shown

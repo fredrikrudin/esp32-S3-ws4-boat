@@ -1,7 +1,7 @@
-<!-- esp32-S3-ws4-boat v1.1.0 -->
+<!-- esp32-S3-ws4-boat v1.2.0 -->
 # esp32-S3-ws4-boat
 
-**Version 1.1.0** - the power button, the charger's status line and a safer battery mode. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+**Version 1.2.0** - a new Weather tab with symbols, and a power symbol on the start page. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 [![CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE.md) Free for non-commercial use - see [License](#license). Written with the help of Claude (Anthropic's AI).
 
@@ -21,6 +21,16 @@ left out, NMEA 2000 was added.
 
 > **NMEA 2000 is not yet tested on the boat.** The screens below are rendered by the
 > firmware's own UI code on a PC with example data (see `tools/screenshots`), not photos.
+
+## What's new in 1.2
+
+- **Weather tab**: instead of the clock, a large weather symbol with the description beside it
+  (sun or moon by today's sunrise and sunset), wind with its direction, humidity, sunrise and
+  sunset, and four day cards: today and three days ahead, each with a symbol, high and low, rain
+  and the strongest wind. The web page shows the same.
+- **Power symbol** on the start page, next to the WiFi signal, and on the screen saver:
+  a flash and "12V" on external power, a battery and its charge in orange while running on
+  the board's own LiPo (red below 20 %). The text is `EXT_POWER_TEXT` in `app.h`.
 
 ## What's new in 1.1
 
@@ -58,7 +68,7 @@ left out, NMEA 2000 was added.
 | **Tanks** | One vertical gauge per tank (fresh, grey, black water, fuel ...) in %, litres when the sender reports capacity - NMEA 2000 |
 | **Power** | Victron devices over Bluetooth (Instant Readout) with animated energy flows; tap a tile for 24 h / 7 day history |
 | **Temp** | Up to 3 named RuuviTags: temperature, humidity, pressure, battery, and a chart of each tag's daily low and high over the last 7 days |
-| **Weather** | NTP clock, current weather and a 3-day forecast from Open-Meteo (no API key). Updated every hour while the screen is awake, and at once with **Refresh** |
+| **Weather** | The weather now with a large symbol and its description, wind and direction, humidity, sunrise and sunset, and cards for today and three days ahead: symbol, high and low, rain and wind (Open-Meteo, no API key). Updated every hour while the screen is awake, and at once with **Refresh** |
 | **⚙ Settings** | Four pages: Connect, Sensors, NMEA 2000, Device - see [Settings](#settings) |
 
 **Settings → NMEA 2000 → Devices, gauge ranges and limits** opens a list of every device on
@@ -282,10 +292,10 @@ In `lv_conf.h`:
 
 The version is `FW_VERSION` in `app.h`. It is shown under Settings → Device → About, on the
 web page and in the first log line, and every file carries it on its first line as a comment
-(`// esp32-S3-ws4-boat v1.1.0`). To change it everywhere at once:
+(`// esp32-S3-ws4-boat v1.2.0`). To change it everywhere at once:
 
 ```
-python3 tools/set_version.py 1.1.1
+python3 tools/set_version.py 1.2.1
 ```
 
 Versions are numbered **1.MINOR.PATCH**: fixes raise the last number (1.0.1, 1.0.2 ...),
@@ -356,6 +366,7 @@ Flat folder: `app.h` holds shared configuration, types and declarations; each `.
 | `ui_gauge.*`, `ui_n2k_common.*` | Analog gauge widget, shared tiles, colours and fonts |
 | `ui_settings.cpp`, `ui_victron_settings.cpp` | Settings tab |
 | `ui_saver.cpp`, `font_clock_96.c` | Screen saver and its 96 px clock font |
+| `font_weather.c` | Weather symbols in 24, 40 and 64 px, from Font Awesome Free (`tools/gen_font_weather.py`) |
 | `N2K_INTEGRATION.md` | How the NMEA 2000 part works, web API, limits |
 | `memory.md` | Notes on internal RAM use |
 | `tools/set_version.py` | Sets the version in every file |

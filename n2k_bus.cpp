@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.1.0
+// esp32-S3-ws4-boat v1.2.0
 // n2k_bus.cpp - receives NMEA 2000 PGNs and stores them in the generic data store
 //
 // Libraries (Arduino IDE):
