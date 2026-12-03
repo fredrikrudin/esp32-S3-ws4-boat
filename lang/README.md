@@ -1,13 +1,15 @@
-<!-- esp32-S3-ws4-caravan v1.0 -->
+<!-- esp32-S3-ws4-boat v1.1.0 -->
 # Translations
 
 The display texts are written in English in the code. Translations are gettext
 `.po` files, one per language, edited with [Poedit](https://poedit.net/) (free).
 They are compiled into the firmware: no SD card is involved.
+The same files translate the web page: its texts are the `T("...")` calls in
+`web_page.h`, which `tools/i18n.py` collects like the display's.
 
 | File | What it is |
 |---|---|
-| `caravan.pot` | The template: every text on the display. Generated from the code, don't edit it |
+| `boat.pot` | The template: every text on the display. Generated from the code, don't edit it |
 | `sv.po` | Swedish |
 | `../lang_tables.h` | All `.po` files as C tables, generated. This is what gets compiled in |
 
@@ -15,7 +17,7 @@ They are compiled into the firmware: no SD card is involved.
 
 ## Add a language
 
-1. In Poedit: **File → New from POT/PO file…**, choose `lang/caravan.pot`, and pick the
+1. In Poedit: **File → New from POT/PO file…**, choose `lang/boat.pot`, and pick the
    language.
 2. Translate. Keep the placeholders (`%s`, `%d`, `%.1f`, `%%`, ...) the same and in the
    same order. Poedit warns when they differ, and `i18n.py` leaves such a text out
@@ -41,7 +43,7 @@ upload the sketch. Texts marked "Needs work" (fuzzy) and empty ones show in Engl
 
 ## After changing texts in the code
 
-1. `python3 tools/i18n.py` writes a new `caravan.pot` and updates every `.po` from it:
+1. `python3 tools/i18n.py` writes a new `boat.pot` and updates every `.po` from it:
    new texts are added untranslated, texts that left the code are kept at the end as
    obsolete. (Poedit's **Translation → Update from POT File…** does the same.)
 2. In Poedit, open each `.po` and translate what's new.

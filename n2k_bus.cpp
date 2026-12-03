@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.0
+// esp32-S3-ws4-boat v1.1.0
 // n2k_bus.cpp - receives NMEA 2000 PGNs and stores them in the generic data store
 //
 // Libraries (Arduino IDE):
@@ -61,7 +61,7 @@ static void storeTemp(tN2kTempSource ts, uint8_t inst, double k, uint8_t src) {
 }
 
 static void onMsg(const tN2kMsg &m) {
-  s_msgs++;
+  s_msgs = s_msgs + 1;
   s_lastMsgMs = millis();
   n2kNoteSeen(m.PGN, m.Source);
   n2kSetPgnContext(m.PGN);

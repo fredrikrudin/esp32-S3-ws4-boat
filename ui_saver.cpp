@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.0
+// esp32-S3-ws4-boat v1.1.0
 /* Screen saver: dim clock + battery state of charge, lower backlight,
    after SAVER_TIMEOUT_MS without touch.
    It is a separate LVGL screen, so the main UI isn't redrawn while it shows. */
@@ -52,9 +52,11 @@ static void saver_wake_cb(lv_event_t *e) {
   lv_disp_trig_activity(NULL);
 }
 
-/* A new alarm on the start page brings the display back */
+/* Wake from the screen saver without a touch: a new alarm on the start page,
+   or the power button */
 void saver_wake() {
   if (saver_scr && lv_scr_act() == saver_scr) saver_wake_cb(NULL);
+  else lv_disp_trig_activity(NULL);
 }
 
 void build_saver() {

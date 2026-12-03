@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.0
+// esp32-S3-ws4-boat v1.1.0
 // n2k_limits.cpp
 #include <Preferences.h>
 #include "n2k_limits.h"
@@ -81,7 +81,7 @@ void n2kLimitsInit() {
   if (p.getUChar("fmt", 0) == REC_FORMAT && p.getBytesLength("recs") == sizeof(s_rec))
     p.getBytes("recs", s_rec, sizeof(s_rec));
   p.end();
-  s_ver++;
+  s_ver = s_ver + 1;
 }
 
 N2kLimits n2kLimitsGet(uint8_t q, uint8_t inst, uint8_t sub) {
@@ -112,7 +112,7 @@ bool n2kLimitsSet(uint8_t q, uint8_t inst, uint8_t sub, const N2kLimits &l) {
   portEXIT_CRITICAL(&s_mux);
   if (i < 0) return false;
   save();
-  s_ver++;
+  s_ver = s_ver + 1;
   return true;
 }
 
@@ -121,7 +121,7 @@ void n2kLimitsReset(uint8_t q, uint8_t inst, uint8_t sub) {
   int i = findRec(q, inst, sub);
   if (i >= 0) s_rec[i].used = 0;
   portEXIT_CRITICAL(&s_mux);
-  if (i >= 0) { save(); s_ver++; }
+  if (i >= 0) { save(); s_ver = s_ver + 1; }
 }
 
 uint32_t n2kLimitsVersion() { return s_ver; }

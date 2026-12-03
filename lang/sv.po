@@ -1,9 +1,9 @@
-# esp32-S3-ws4-caravan v1.0
-# Swedish translation of the esp32-S3-ws4-caravan display.
+# esp32-S3-ws4-boat v1.1.0
+# Swedish translation of the esp32-S3-ws4-boat display.
 # Edit with Poedit, then run: python3 tools/i18n.py build
 msgid ""
 msgstr ""
-"Project-Id-Version: esp32-S3-ws4-caravan\n"
+"Project-Id-Version: esp32-S3-ws4-boat\n"
 "Language: sv\n"
 "X-Language-Name: Svenska\n"
 "MIME-Version: 1.0\n"
@@ -12,69 +12,55 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #, c-format
-#: alarms.cpp:104
+#: alarms.cpp:95
 msgid "Battery %.0f%% - charge now"
 msgstr "Batteri %.0f%% - ladda nu"
 
 #, c-format
-#: alarms.cpp:105
+#: alarms.cpp:96
 msgid "Battery low: %.0f%%"
 msgstr "Lågt batteri: %.0f%%"
 
 #, c-format
-#: alarms.cpp:108
-msgid "Battery voltage low: %.2f V"
-msgstr "Låg batterispänning: %.2f V"
-
-#, c-format
-#: alarms.cpp:109
-msgid "Battery voltage high: %.2f V"
-msgstr "Hög batterispänning: %.2f V"
-
-#, c-format
-#: alarms.cpp:112
+#: alarms.cpp:100
 msgid "Battery empty in %dh %02dm"
 msgstr "Batteriet tomt om %dh %02dm"
 
 #, c-format
-#: alarms.cpp:118
+#: alarms.cpp:106
 msgid "%s: wrong key"
 msgstr "%s: fel nyckel"
 
 #, c-format
-#: alarms.cpp:120
+#: alarms.cpp:108
 msgid "%s: no signal"
 msgstr "%s: ingen signal"
 
 #, c-format
-#: alarms.cpp:124
+#: alarms.cpp:112
 msgid "Inverter: %s"
 msgstr "Växelriktare: %s"
 
 #, c-format
-#: alarms.cpp:139
-msgid "Wind %.0f m/s - take the awning in"
-msgstr "Vind %.0f m/s - ta in markisen"
+#: alarms.cpp:127
+msgid "Strong wind: %.0f m/s"
+msgstr "Hård vind: %.0f m/s"
 
-#: alarms.cpp:147
+#: alarms.cpp:135
 msgid "WiFi lost"
 msgstr "WiFi borta"
 
 #, c-format
-#: alarms.cpp:169
+#: alarms.cpp:157
 msgid "Board battery %.2f V - shutting down soon"
 msgstr "Kortets batteri %.2f V - stängs snart av"
 
 #, c-format
-#: alarms.cpp:170
+#: alarms.cpp:158
 msgid "Board battery low (%.2f V)"
 msgstr "Kortets batteri lågt (%.2f V)"
 
-#: alarms.cpp:174
-msgid "Relay board not answering"
-msgstr "Reläkortet svarar inte"
-
-#: alarms.cpp:175
+#: alarms.cpp:162
 msgid "SD card not available"
 msgstr "SD-kortet är inte tillgängligt"
 
@@ -86,131 +72,24 @@ msgstr "Tryck på Sök"
 msgid "No networks found"
 msgstr "Inga nätverk hittades"
 
-#: bms.cpp:68 victron.cpp:75
-msgid "Short circuit"
-msgstr "Kortslutning"
-
-#: bms.cpp:69
-msgid "Cell overvoltage"
-msgstr "Överspänning i cell"
-
-#: bms.cpp:70
-msgid "Cell undervoltage"
-msgstr "Underspänning i cell"
-
-#: bms.cpp:71
-msgid "Pack overvoltage"
-msgstr "Överspänning i batteri"
-
-#: bms.cpp:72
-msgid "Pack undervoltage"
-msgstr "Underspänning i batteri"
-
-#: bms.cpp:73
-msgid "Charge overtemperature"
-msgstr "För varmt för laddning"
-
-#: bms.cpp:74
-msgid "Charge undertemperature"
-msgstr "För kallt för laddning"
-
-#: bms.cpp:75
-msgid "Discharge overtemperature"
-msgstr "För varmt för urladdning"
-
-#: bms.cpp:76
-msgid "Discharge undertemperature"
-msgstr "För kallt för urladdning"
-
-#: bms.cpp:77
-msgid "Charge overcurrent"
-msgstr "För hög laddström"
-
-#: bms.cpp:78
-msgid "Discharge overcurrent"
-msgstr "För hög urladdningsström"
-
-#: bms.cpp:79
-msgid "BMS IC error"
-msgstr "Fel i BMS-kretsen"
-
-#: bms.cpp:80
-msgid "MOSFET locked"
-msgstr "MOSFET låst"
-
-#: bms.cpp:81
-msgid "Protection active"
-msgstr "Skydd aktivt"
-
-#, c-format
-#: bms.cpp:334 net.cpp:411
-msgid "Connecting to %s..."
-msgstr "Ansluter till %s..."
-
-#, c-format
-#: bms.cpp:342
-msgid "Could not connect to %s. Is the phone app closed?"
-msgstr "Kunde inte ansluta till %s. Är appen i telefonen stängd?"
-
-#, c-format
-#: bms.cpp:393
-msgid "Connected to %s - asking for data..."
-msgstr "Ansluten till %s - frågar efter data..."
-
-#, c-format
-#: bms.cpp:394
-msgid "Connected to %s, but it accepts no requests - see Serial log"
-msgstr "Ansluten till %s, men den tar inte emot förfrågningar - se seriell logg"
-
-#: bms.cpp:406
-msgid "Battery reading is switched off in Settings"
-msgstr "Batteriavläsning är avstängd i Inställningar"
-
-#: bms.cpp:426
-msgid "Connection lost - retrying..."
-msgstr "Anslutningen bröts - försöker igen..."
-
-#, c-format
-#: bms.cpp:478
-msgid "Connected to %s (ECO-WORTHY protocol)"
-msgstr "Ansluten till %s (ECO-WORTHY-protokoll)"
-
-#, c-format
-#: bms.cpp:479
-msgid "Connected to %s (JBD protocol, %s)"
-msgstr "Ansluten till %s (JBD-protokoll, %s)"
-
-#, c-format
-#: bms.cpp:490
-msgid "%s answers nothing we understand - see Serial log"
-msgstr "%s svarar inget begripligt - se seriell logg"
-
-#: bms.cpp:505
-msgid "No battery chosen"
-msgstr "Inget batteri valt"
-
-#: bms.cpp:508
-msgid "Battery connection is switched off (ENABLE_BMS 0 in app.h)"
-msgstr "Batterianslutningen är avstängd (ENABLE_BMS 0 i app.h)"
-
-#: datalog.cpp:12 sdlog.cpp:33
+#: datalog.cpp:15 sdlog.cpp:33
 msgid "Not started"
 msgstr "Inte startad"
 
-#: datalog.cpp:21 sdlog.cpp:371
+#: datalog.cpp:24 sdlog.cpp:402
 msgid "No card mounted"
 msgstr "Inget kort monterat"
 
-#: datalog.cpp:108
+#: datalog.cpp:87
 msgid "Cannot write data.csv"
 msgstr "Kan inte skriva data.csv"
 
 #, c-format
-#: datalog.cpp:135
+#: datalog.cpp:115
 msgid "Last entry %s"
 msgstr "Senaste rad %s"
 
-#: datalog.cpp:135
+#: datalog.cpp:115
 msgid "(no time yet)"
 msgstr "(ingen tid än)"
 
@@ -346,12 +225,353 @@ msgstr "Lör"
 msgid "Sun"
 msgstr "Sön"
 
-#: net.cpp:31
+#: n2k_data.cpp:37 ui_nav.cpp:75 web_page.h:194
+msgid "Depth"
+msgstr "Djup"
+
+#: n2k_data.cpp:37
+msgid "Depth offset"
+msgstr "Djupoffset"
+
+#: n2k_data.cpp:37 ui_nav.cpp:84
+msgid "Speed (log)"
+msgstr "Fart (logg)"
+
+#: n2k_data.cpp:37 ui_home.cpp:614 ui_nav.cpp:85 web_page.h:194
+msgid "SOG"
+msgstr "SOG"
+
+#: n2k_data.cpp:37 ui_nav.cpp:86 web_page.h:194
+msgid "COG"
+msgstr "COG"
+
+#: n2k_data.cpp:37 ui_nav.cpp:87
+msgid "Sea temp"
+msgstr "Vattentemp"
+
+#: n2k_data.cpp:37 n2k_data.cpp:66
+msgid "Temperature"
+msgstr "Temperatur"
+
+#: n2k_data.cpp:37 ui_nav.cpp:88 ui_power.cpp:156 ui_power.cpp:424
+#: web_page.h:212 web_page.h:213 web_page.h:230
+msgid "Battery"
+msgstr "Batteri"
+
+#: n2k_data.cpp:37
+msgid "Battery current"
+msgstr "Batteriström"
+
+#: n2k_data.cpp:38
+msgid "Latitude"
+msgstr "Latitud"
+
+#: n2k_data.cpp:38
+msgid "Longitude"
+msgstr "Longitud"
+
+#: n2k_data.cpp:38 web_page.h:197
+msgid "RPM"
+msgstr "Varvtal"
+
+#: n2k_data.cpp:38
+msgid "Oil pressure"
+msgstr "Oljetryck"
+
+#: n2k_data.cpp:38 ui_engine.cpp:233
+msgid "Oil temp"
+msgstr "Oljetemp"
+
+#: n2k_data.cpp:38
+msgid "Coolant temp"
+msgstr "Kylvätsketemp"
+
+#: n2k_data.cpp:38 web_page.h:197
+msgid "Alternator"
+msgstr "Generator"
+
+#: n2k_data.cpp:39
+msgid "Fuel rate"
+msgstr "Bränsleförbrukning"
+
+#: n2k_data.cpp:39
+msgid "Engine hours"
+msgstr "Motortimmar"
+
+#: n2k_data.cpp:39
+msgid "Engine status 1"
+msgstr "Motorstatus 1"
+
+#: n2k_data.cpp:39
+msgid "Engine status 2"
+msgstr "Motorstatus 2"
+
+#: n2k_data.cpp:39
+msgid "Tank level"
+msgstr "Tanknivå"
+
+#: n2k_data.cpp:39
+msgid "Tank capacity"
+msgstr "Tankvolym"
+
+#: n2k_data.cpp:51
+msgid "ISO Acknowledge"
+msgstr "ISO-kvittens"
+
+#: n2k_data.cpp:51
+msgid "ISO Request"
+msgstr "ISO-förfrågan"
+
+#: n2k_data.cpp:51
+msgid "Address claim"
+msgstr "Adressanspråk"
+
+#: n2k_data.cpp:52
+msgid "Group function"
+msgstr "Gruppfunktion"
+
+#: n2k_data.cpp:52
+msgid "PGN list"
+msgstr "PGN-lista"
+
+#: n2k_data.cpp:52 n2k_data.cpp:71 n2k_data.cpp:72
+msgid "Proprietary"
+msgstr "Tillverkarspecifik"
+
+#: n2k_data.cpp:53
+msgid "System time"
+msgstr "Systemtid"
+
+#: n2k_data.cpp:53
+msgid "Heartbeat"
+msgstr "Hjärtslag"
+
+#: n2k_data.cpp:53
+msgid "Product info"
+msgstr "Produktinfo"
+
+#: n2k_data.cpp:53
+msgid "Config info"
+msgstr "Konfigurationsinfo"
+
+#: n2k_data.cpp:54
+msgid "MOB"
+msgstr "MOB"
+
+#: n2k_data.cpp:54
+msgid "Heading/track control"
+msgstr "Kurs-/spårstyrning"
+
+#: n2k_data.cpp:54
+msgid "Rudder"
+msgstr "Roder"
+
+#: n2k_data.cpp:54
+msgid "Heading"
+msgstr "Kurs"
+
+#: n2k_data.cpp:55
+msgid "Rate of turn"
+msgstr "Girhastighet"
+
+#: n2k_data.cpp:55
+msgid "Attitude"
+msgstr "Läge (krängning)"
+
+#: n2k_data.cpp:55
+msgid "Magnetic variation"
+msgstr "Missvisning"
+
+#: n2k_data.cpp:56
+msgid "Engine rapid"
+msgstr "Motor, snabb"
+
+#: n2k_data.cpp:56
+msgid "Engine dynamic"
+msgstr "Motor, dynamisk"
+
+#: n2k_data.cpp:56
+msgid "Transmission"
+msgstr "Växellåda"
+
+#: n2k_data.cpp:56
+msgid "Trip fuel"
+msgstr "Bränsle, resa"
+
+#: n2k_data.cpp:57
+msgid "Binary switch status"
+msgstr "Brytarstatus"
+
+#: n2k_data.cpp:57
+msgid "Fluid level"
+msgstr "Vätskenivå"
+
+#: n2k_data.cpp:57
+msgid "DC status"
+msgstr "DC-status"
+
+#: n2k_data.cpp:57
+msgid "Charger status"
+msgstr "Laddarstatus"
+
+#: n2k_data.cpp:58
+msgid "Battery status"
+msgstr "Batteristatus"
+
+#: n2k_data.cpp:58
+msgid "Battery config"
+msgstr "Batterikonfiguration"
+
+#: n2k_data.cpp:59
+msgid "Speed (water)"
+msgstr "Fart genom vattnet"
+
+#: n2k_data.cpp:59
+msgid "Water depth"
+msgstr "Vattendjup"
+
+#: n2k_data.cpp:59
+msgid "Distance log"
+msgstr "Distanslogg"
+
+#: n2k_data.cpp:60
+msgid "Position rapid"
+msgstr "Position, snabb"
+
+#: n2k_data.cpp:60
+msgid "COG & SOG rapid"
+msgstr "COG och SOG, snabb"
+
+#: n2k_data.cpp:60
+msgid "GNSS position"
+msgstr "GNSS-position"
+
+#: n2k_data.cpp:61
+msgid "Time & date"
+msgstr "Tid och datum"
+
+#: n2k_data.cpp:61
+msgid "AIS class A pos"
+msgstr "AIS klass A position"
+
+#: n2k_data.cpp:61
+msgid "AIS class B pos"
+msgstr "AIS klass B position"
+
+#: n2k_data.cpp:62
+msgid "Cross track error"
+msgstr "Kursavvikelse (XTE)"
+
+#: n2k_data.cpp:62
+msgid "Navigation data"
+msgstr "Navigeringsdata"
+
+#: n2k_data.cpp:62
+msgid "Route/WP info"
+msgstr "Rutt/WP-info"
+
+#: n2k_data.cpp:63
+msgid "GNSS DOPs"
+msgstr "GNSS DOP"
+
+#: n2k_data.cpp:63
+msgid "GNSS sats in view"
+msgstr "GNSS satelliter"
+
+#: n2k_data.cpp:63
+msgid "AIS class A static"
+msgstr "AIS klass A statisk"
+
+#: n2k_data.cpp:64
+msgid "AIS class B static A"
+msgstr "AIS klass B statisk A"
+
+#: n2k_data.cpp:64
+msgid "AIS class B static B"
+msgstr "AIS klass B statisk B"
+
+#: n2k_data.cpp:65
+msgid "Wind"
+msgstr "Vind"
+
+#: n2k_data.cpp:65
+msgid "Environment (outside)"
+msgstr "Miljö (ute)"
+
+#: n2k_data.cpp:65
+msgid "Environment"
+msgstr "Miljö"
+
+#: n2k_data.cpp:66
+msgid "Humidity"
+msgstr "Luftfuktighet"
+
+#: n2k_data.cpp:66
+msgid "Pressure"
+msgstr "Lufttryck"
+
+#: n2k_data.cpp:66
+msgid "Temperature ext"
+msgstr "Temperatur, utökad"
+
+#: n2k_data.cpp:67
+msgid "Direction data"
+msgstr "Riktningsdata"
+
+#: n2k_data.cpp:222 ui_engine.cpp:234 ui_n2k_common.cpp:100
+msgid "Fuel"
+msgstr "Bränsle"
+
+#: n2k_data.cpp:222
+msgid "Fresh water"
+msgstr "Färskvatten"
+
+#: n2k_data.cpp:222
+msgid "Grey water"
+msgstr "Gråvatten"
+
+#: n2k_data.cpp:222
+msgid "Live well"
+msgstr "Fiskbehållare"
+
+#: n2k_data.cpp:222 ui_home.cpp:393 ui_n2k_common.cpp:100 web_page.h:197
+msgid "Oil"
+msgstr "Olja"
+
+#: n2k_data.cpp:222
+msgid "Black water"
+msgstr "Svartvatten"
+
+#: n2k_data.cpp:222 ui_n2k_common.cpp:100
+msgid "Gasoline"
+msgstr "Bensin"
+
+#: n2k_data.cpp:225 ui_n2k_common.cpp:100
+msgid "Tank"
+msgstr "Tank"
+
+#: n2k_limits.cpp:140
+msgid "Gauge min and max are required"
+msgstr "Skalans min och max måste fyllas i"
+
+#: n2k_limits.cpp:141
+msgid "Gauge min must be below max"
+msgstr "Skalans min måste vara under max"
+
+#: n2k_limits.cpp:146
+msgid "Order: alarm low <= warn low < warn high <= alarm high"
+msgstr "Ordning: larm låg <= varning låg < varning hög <= larm hög"
+
+#: n2k_limits.cpp:150
+msgid "Warn low must be below warn high"
+msgstr "Varning låg måste vara under varning hög"
+
+#: net.cpp:98
 msgid "Scanning..."
 msgstr "Söker..."
 
 #, c-format
-#: net.cpp:71 net.cpp:425
+#: net.cpp:139 net.cpp:496
 msgid ""
 "Connected to %s\n"
 "IP %s"
@@ -360,374 +580,423 @@ msgstr ""
 "IP %s"
 
 #, c-format
-#: net.cpp:73
+#: net.cpp:141
 msgid "Found %d networks"
 msgstr "Hittade %d nätverk"
 
 #, c-format
-#: net.cpp:101
+#: net.cpp:169
 msgid "Looking up %s..."
 msgstr "Slår upp %s..."
 
 #, c-format
-#: net.cpp:107
+#: net.cpp:175
 msgid "Lookup failed (error %d) - try again"
 msgstr "Sökningen misslyckades (fel %d) - försök igen"
 
-#: net.cpp:114
+#: net.cpp:182
 msgid "Lookup failed (bad response)"
 msgstr "Sökningen misslyckades (felaktigt svar)"
 
 #, c-format
-#: net.cpp:128
+#: net.cpp:196
 msgid "Not found: %s in %s"
 msgstr "Hittades inte: %s i %s"
 
 #, c-format
-#: net.cpp:129
+#: net.cpp:197
 msgid "Not found: %s"
 msgstr "Hittades inte: %s"
 
 #, c-format
-#: net.cpp:151 state.cpp:71
+#: net.cpp:219 state.cpp:69
 msgid "Location: %s"
 msgstr "Plats: %s"
 
-#: net.cpp:349
+#: net.cpp:394
 msgid "no answer"
 msgstr "inget svar"
 
-#: net.cpp:350
+#: net.cpp:395
 msgid "network not found"
 msgstr "nätverket hittades inte"
 
-#: net.cpp:353
+#: net.cpp:398
 msgid "wrong password or handshake timeout"
 msgstr "fel lösenord eller tidsgräns vid inloggning"
 
-#: net.cpp:356
+#: net.cpp:401
 msgid "weak signal / timeout"
 msgstr "svag signal / tidsgräns"
 
-#: net.cpp:358
+#: net.cpp:403
 msgid "router refused the connection"
 msgstr "routern nekade anslutningen"
 
-#: net.cpp:437
+#: net.cpp:453
+msgid "No remembered network in range"
+msgstr "Inget sparat nätverk inom räckhåll"
+
+#, c-format
+#: net.cpp:476
+msgid "Connecting to %s..."
+msgstr "Ansluter till %s..."
+
+#: net.cpp:516
 msgid "Connection lost - reconnecting..."
 msgstr "Anslutningen bröts - ansluter igen..."
 
 #, c-format
-#: net.cpp:442
+#: net.cpp:522
 msgid "Could not connect: %s (reason %u)"
 msgstr "Kunde inte ansluta: %s (orsak %u)"
 
-#: net.cpp:450
+#: net.cpp:531
 msgid "Connect to WiFi first"
 msgstr "Anslut till WiFi först"
 
-#: power.cpp:173
-msgid "Battery empty - shutting down"
+#: power.cpp:195
+msgid "Battery empty - switching off"
 msgstr "Batteriet tomt - stänger av"
 
+#: power.cpp:223
+msgid "Switching off"
+msgstr "Stänger av"
+
 #, c-format
-#: power.cpp:238
+#: power.cpp:314
 msgid "Running on battery  -  %d%%  (%.2f V)"
 msgstr "Går på batteri  -  %d%%  (%.2f V)"
 
-#: schedule.cpp:110
-msgid "No schedule"
-msgstr "Inget schema"
-
 #, c-format
-#: schedule.cpp:116
-msgid "%02d:%02d-%02d:%02d (waiting for the clock)"
-msgstr "%02d:%02d-%02d:%02d (väntar på klockan)"
-
-#: schedule.cpp:120
-msgid "(not today)"
-msgstr "(inte idag)"
-
-#: schedule.cpp:120
-msgid ", overridden"
-msgstr ", manuellt styrd"
-
-#, c-format
-#: sdlog.cpp:179
+#: sdlog.cpp:181
 msgid "Logging to %s (card %llu MB)"
 msgstr "Loggar till %s (kort %llu MB)"
 
-#: sdlog.cpp:179
+#: sdlog.cpp:181
 msgid "Card found but cannot write"
 msgstr "Kort hittat men kan inte skriva"
 
-#: sdlog.cpp:182
+#: sdlog.cpp:184
 msgid "No card found (see the log)"
 msgstr "Inget kort hittat (se loggen)"
 
-#: sdlog.cpp:218
+#: sdlog.cpp:220
 msgid "No card found (retrying every minute)"
 msgstr "Inget kort hittat (försöker varje minut)"
 
-#: sdlog.cpp:228
+#: sdlog.cpp:230
 msgid "Card found, but cannot write"
 msgstr "Kort hittat, men kan inte skriva"
 
 #, c-format
-#: sdlog.cpp:233
+#: sdlog.cpp:235
 msgid "Logging to %s (card %llu MB, %s)"
 msgstr "Loggar till %s (kort %llu MB, %s)"
 
-#: sdlog.cpp:234
+#: sdlog.cpp:236
 msgid "SPI"
 msgstr "SPI"
 
-#: sdlog.cpp:234
+#: sdlog.cpp:236
 msgid "SD mode"
 msgstr "SD-läge"
 
-#: sdlog.cpp:254
+#: sdlog.cpp:256
 msgid "Card not in use"
 msgstr "Kortet används inte"
 
 #, c-format
-#: sdlog.cpp:383
+#: sdlog.cpp:414
 msgid "%s card, %llu MB used of %llu MB"
 msgstr "%s-kort, %llu MB använt av %llu MB"
 
 #, c-format
-#: sdlog.cpp:401
+#: sdlog.cpp:432
 msgid "Logging to %s"
 msgstr "Loggar till %s"
 
 #, c-format
-#: sdlog.cpp:401
+#: sdlog.cpp:432
 msgid "Could not create %s"
 msgstr "Kunde inte skapa %s"
 
-#: shelly.cpp:210
-msgid "Bad answer"
-msgstr "Felaktigt svar"
-
-#, c-format
-#: shelly.cpp:238
-msgid "%s (%u tries)"
-msgstr "%s (%u försök)"
-
-#: shelly.cpp:251 ui_shelly.cpp:17
-msgid "Switching..."
-msgstr "Slår om..."
-
-#: shelly.cpp:251
-msgid "Reading..."
-msgstr "Läser..."
-
-#: shelly.cpp:256
-msgid "No WiFi"
-msgstr "Inget WiFi"
-
-#: shelly.cpp:264 shelly.cpp:292
-msgid "Switching failed"
-msgstr "Omslaget misslyckades"
-
-#: shelly.cpp:270
-msgid "No answer over WiFi"
-msgstr "Inget svar via WiFi"
-
-#: shelly.cpp:274
-msgid "OK over WiFi"
-msgstr "OK via WiFi"
-
-#: shelly.cpp:282
-msgid "No Bluetooth connection"
-msgstr "Ingen Bluetooth-anslutning"
-
-#: shelly.cpp:297
-msgid "No answer over Bluetooth"
-msgstr "Inget svar via Bluetooth"
-
-#: shelly.cpp:300
-msgid "OK over Bluetooth"
-msgstr "OK via Bluetooth"
-
-#: shelly.cpp:361
-msgid "Not read yet"
-msgstr "Inte läst än"
-
-#: state.cpp:72 ui_weather.cpp:22 ui_weather.cpp:140
+#: state.cpp:70 ui_weather.cpp:22 ui_weather.cpp:145 web_page.h:241
 msgid "No location set"
 msgstr "Ingen plats vald"
 
-#: state.cpp:172
+#: state.cpp:157
 msgid "Clear sky"
 msgstr "Klart"
 
-#: state.cpp:173
+#: state.cpp:158
 msgid "Mainly clear"
 msgstr "Mestadels klart"
 
-#: state.cpp:174
+#: state.cpp:159
 msgid "Partly cloudy"
 msgstr "Halvklart"
 
-#: state.cpp:175
+#: state.cpp:160
 msgid "Overcast"
 msgstr "Mulet"
 
-#: state.cpp:176
+#: state.cpp:161
 msgid "Fog"
 msgstr "Dimma"
 
-#: state.cpp:177
+#: state.cpp:162
 msgid "Drizzle"
 msgstr "Duggregn"
 
-#: state.cpp:178
+#: state.cpp:163
 msgid "Freezing drizzle"
 msgstr "Underkylt duggregn"
 
-#: state.cpp:179
+#: state.cpp:164
 msgid "Light rain"
 msgstr "Lätt regn"
 
-#: state.cpp:180
+#: state.cpp:165
 msgid "Rain"
 msgstr "Regn"
 
-#: state.cpp:181
+#: state.cpp:166
 msgid "Heavy rain"
 msgstr "Kraftigt regn"
 
-#: state.cpp:182
+#: state.cpp:167
 msgid "Freezing rain"
 msgstr "Underkylt regn"
 
-#: state.cpp:183
+#: state.cpp:168
 msgid "Light snow"
 msgstr "Lätt snöfall"
 
-#: state.cpp:184
+#: state.cpp:169
 msgid "Snow"
 msgstr "Snöfall"
 
-#: state.cpp:185
+#: state.cpp:170
 msgid "Heavy snow"
 msgstr "Kraftigt snöfall"
 
-#: state.cpp:186
+#: state.cpp:171
 msgid "Snow grains"
 msgstr "Kornsnö"
 
-#: state.cpp:187
+#: state.cpp:172
 msgid "Showers"
 msgstr "Regnskurar"
 
-#: state.cpp:188
+#: state.cpp:173
 msgid "Snow showers"
 msgstr "Snöbyar"
 
-#: state.cpp:189
+#: state.cpp:174
 msgid "Thunderstorm"
 msgstr "Åska"
 
-#: state.cpp:190
+#: state.cpp:175
 msgid "Thunder + hail"
 msgstr "Åska och hagel"
 
-#: state.cpp:191 victron.cpp:66
+#: state.cpp:176 victron.cpp:68
 msgid "Unknown"
 msgstr "Okänt"
 
-#: ui_battery.cpp:59
-msgid "Battery reading is switched off. Switch it on under Settings."
-msgstr "Batteriavläsning är avstängd. Slå på den under Inställningar."
-
-#, c-format
-#: ui_battery.cpp:85
-msgid "%.1f / %.0f Ah"
-msgstr "%.1f / %.0f Ah"
-
-#, c-format
-#: ui_battery.cpp:89
-msgid "%d cycles"
-msgstr "%d cykler"
-
-#: ui_battery.cpp:96
-msgid "Temp"
-msgstr "Temp"
-
-#, c-format
-#: ui_battery.cpp:106
-msgid "Charge %s  Discharge %s"
-msgstr "Laddning %s  Urladdning %s"
-
-#: ui_battery.cpp:106 ui_battery.cpp:106
-msgid "ON"
-msgstr "PÅ"
-
-#: ui_battery.cpp:106 ui_battery.cpp:106
-msgid "OFF"
-msgstr "AV"
-
-#: ui_battery.cpp:113
-msgid "Cells"
-msgstr "Celler"
-
-#, c-format
-#: ui_battery.cpp:122
-msgid "Difference %.0f mV"
-msgstr "Skillnad %.0f mV"
-
-#, c-format
-#: ui_battery.cpp:138
-msgid ""
-"Services: %s\n"
-"Last data: %s"
-msgstr ""
-"Tjänster: %s\n"
-"Senaste data: %s"
-
-#: ui_battery.cpp:141
-msgid "Close the ECO-WORTHY app on your phone: the battery accepts only one connection."
-msgstr "Stäng ECO-WORTHY-appen i telefonen: batteriet tar bara emot en anslutning."
-
-#: ui_common.cpp:159 ui_schedule.cpp:132 victron.cpp:51
+#: ui_common.cpp:222 victron.cpp:51 web_page.h:179
 msgid "Off"
 msgstr "Av"
 
-#: ui_common.cpp:160 ui_schedule.cpp:128
+#: ui_common.cpp:223 web_page.h:179
 msgid "On"
 msgstr "På"
 
-#: ui_common.cpp:320
+#: ui_common.cpp:381
 msgid "starting..."
 msgstr "startar..."
 
-#: ui_common.cpp:360 ui_settings.cpp:932
+#: ui_common.cpp:421
+msgid "Nav"
+msgstr "Nav"
+
+#: ui_common.cpp:422 ui_engine.cpp:30 ui_engine.cpp:241 web_page.h:198
+#: web_page.h:198
+msgid "Engine"
+msgstr "Motor"
+
+#: ui_common.cpp:423 web_page.h:202
+msgid "Tanks"
+msgstr "Tankar"
+
+#: ui_common.cpp:424 ui_settings.cpp:959
 msgid "Power"
 msgstr "Energi"
 
-#: ui_common.cpp:361
-msgid "Ruuvi"
-msgstr "Ruuvi"
+#: ui_common.cpp:425
+msgid "Temp"
+msgstr "Temp"
 
-#: ui_common.cpp:362
+#: ui_common.cpp:426 web_page.h:222 web_page.h:240 web_page.h:241
 msgid "Weather"
 msgstr "Väder"
 
-#: ui_common.cpp:363 ui_power.cpp:155 ui_power.cpp:423
-msgid "Battery"
-msgstr "Batteri"
+#: ui_engine.cpp:31
+msgid "Port"
+msgstr "Babord"
 
-#: ui_common.cpp:364
-msgid "Shelly"
-msgstr "Shelly"
+#: ui_engine.cpp:32
+msgid "Starboard"
+msgstr "Styrbord"
 
-#: ui_common.cpp:365
-msgid "Relays"
-msgstr "Reläer"
+#: ui_engine.cpp:33
+msgid "Engine 3"
+msgstr "Motor 3"
 
-#: ui_history.cpp:24
+#: ui_engine.cpp:34
+msgid "Engine 4"
+msgstr "Motor 4"
+
+#: ui_engine.cpp:37
+msgid ""
+"Single engine (0)\n"
+"Port (0)\n"
+"Starboard (1)\n"
+"Instance 2\n"
+"Instance 3"
+msgstr ""
+"En motor (0)\n"
+"Babord (0)\n"
+"Styrbord (1)\n"
+"Instans 2\n"
+"Instans 3"
+
+#: ui_engine.cpp:42 ui_home.cpp:216
+msgid "CHECK ENGINE"
+msgstr "KONTROLLERA MOTOR"
+
+#: ui_engine.cpp:42
+msgid "OVER TEMP"
+msgstr "ÖVERHETTNING"
+
+#: ui_engine.cpp:42
+msgid "LOW OIL PRESS"
+msgstr "LÅGT OLJETRYCK"
+
+#: ui_engine.cpp:42 ui_home.cpp:216
+msgid "LOW OIL LEVEL"
+msgstr "LÅG OLJENIVÅ"
+
+#: ui_engine.cpp:42
+msgid "LOW FUEL PRESS"
+msgstr "LÅGT BRÄNSLETRYCK"
+
+#: ui_engine.cpp:43
+msgid "LOW VOLTAGE"
+msgstr "LÅG SPÄNNING"
+
+#: ui_engine.cpp:43 ui_home.cpp:217
+msgid "LOW COOLANT"
+msgstr "LITE KYLVÄTSKA"
+
+#: ui_engine.cpp:43 ui_home.cpp:217
+msgid "WATER FLOW"
+msgstr "KYLVATTENFLÖDE"
+
+#: ui_engine.cpp:43 ui_home.cpp:217
+msgid "WATER IN FUEL"
+msgstr "VATTEN I BRÄNSLET"
+
+#: ui_engine.cpp:43
+msgid "CHARGE"
+msgstr "LADDNING"
+
+#: ui_engine.cpp:44 ui_home.cpp:218
+msgid "PREHEAT"
+msgstr "FÖRVÄRMNING"
+
+#: ui_engine.cpp:44 ui_home.cpp:218
+msgid "HIGH BOOST"
+msgstr "HÖGT LADDTRYCK"
+
+#: ui_engine.cpp:44 ui_home.cpp:218
+msgid "REV LIMIT"
+msgstr "VARVTALSBEGRÄNSNING"
+
+#: ui_engine.cpp:44
+msgid "EGR"
+msgstr "EGR"
+
+#: ui_engine.cpp:44 ui_home.cpp:218
+msgid "THROTTLE SENSOR"
+msgstr "GASREGLAGEGIVARE"
+
+#: ui_engine.cpp:44 ui_home.cpp:218
+msgid "EMERGENCY STOP"
+msgstr "NÖDSTOPP"
+
+#: ui_engine.cpp:47
+msgid "WARNING 1"
+msgstr "VARNING 1"
+
+#: ui_engine.cpp:47
+msgid "WARNING 2"
+msgstr "VARNING 2"
+
+#: ui_engine.cpp:47 ui_home.cpp:221
+msgid "POWER REDUCED"
+msgstr "REDUCERAD EFFEKT"
+
+#: ui_engine.cpp:47
+msgid "MAINTENANCE"
+msgstr "SERVICE"
+
+#: ui_engine.cpp:47
+msgid "ENGINE COMM"
+msgstr "MOTORKOMMUNIKATION"
+
+#: ui_engine.cpp:48 ui_home.cpp:222
+msgid "SUB THROTTLE"
+msgstr "SEKUNDÄRT GASREGLAGE"
+
+#: ui_engine.cpp:48 ui_home.cpp:222
+msgid "NEUTRAL START"
+msgstr "NEUTRALSTART"
+
+#: ui_engine.cpp:48
+msgid "SHUTTING DOWN"
+msgstr "STÄNGER AV"
+
+#: ui_engine.cpp:194 ui_home.cpp:294
+msgid "RUN"
+msgstr "GÅR"
+
+#: ui_engine.cpp:197 ui_home.cpp:297
+msgid "STOP"
+msgstr "STOPP"
+
+#: ui_engine.cpp:236 ui_home.cpp:365 ui_home.cpp:526
+msgid "RPM x100"
+msgstr "Varv x100"
+
+#: ui_engine.cpp:240 ui_home.cpp:393
+msgid "Hours"
+msgstr "Timmar"
+
+#: ui_engine.cpp:252 ui_home.cpp:366
+msgid "Coolant °C"
+msgstr "Kylvätska °C"
+
+#: ui_engine.cpp:253
+msgid "Oil bar"
+msgstr "Olja bar"
+
+#: ui_engine.cpp:254
+msgid "Alt V"
+msgstr "Gen V"
+
+#: ui_history.cpp:24 web_page.h:165
 msgid "now"
 msgstr "nu"
 
@@ -735,7 +1004,7 @@ msgstr "nu"
 msgid "Last 7 days"
 msgstr "Senaste 7 dagarna"
 
-#: ui_history.cpp:50
+#: ui_history.cpp:50 web_page.h:155 web_page.h:228
 msgid "Last 24 hours"
 msgstr "Senaste 24 timmarna"
 
@@ -752,7 +1021,7 @@ msgstr "(Wh per timme)"
 msgid "%.2f kWh"
 msgstr "%.2f kWh"
 
-#: ui_history.cpp:104
+#: ui_history.cpp:104 ui_n2k_settings.cpp:379
 msgid "Back"
 msgstr "Tillbaka"
 
@@ -764,11 +1033,11 @@ msgstr "24 timmar"
 msgid "7 days"
 msgstr "7 dagar"
 
-#: ui_history.cpp:146 ui_home.cpp:276 ui_home.cpp:282
+#: ui_history.cpp:146 web_page.h:166 web_page.h:217 web_page.h:230
 msgid "Solar"
 msgstr "Sol"
 
-#: ui_history.cpp:148
+#: ui_history.cpp:148 web_page.h:166 web_page.h:230
 msgid "Consumption"
 msgstr "Förbrukning"
 
@@ -776,48 +1045,330 @@ msgstr "Förbrukning"
 msgid "Battery now"
 msgstr "Batteri nu"
 
-#: ui_home.cpp:242 ui_home.cpp:283
-msgid "No data"
-msgstr "Ingen data"
+#: ui_home.cpp:216
+msgid "ENGINE OVER TEMP"
+msgstr "MOTORN ÖVERHETTAD"
 
-#: ui_home.cpp:258
-msgid "Time To Go"
-msgstr "Tid kvar"
+#: ui_home.cpp:216
+msgid "LOW OIL PRESSURE"
+msgstr "LÅGT OLJETRYCK"
 
-#: ui_home.cpp:267 ui_power.cpp:408
-msgid "Charging"
-msgstr "Laddar"
+#: ui_home.cpp:216
+msgid "LOW FUEL PRESSURE"
+msgstr "LÅGT BRÄNSLETRYCK"
+
+#: ui_home.cpp:217
+msgid "LOW SYSTEM VOLTAGE"
+msgstr "LÅG SYSTEMSPÄNNING"
+
+#: ui_home.cpp:217
+msgid "CHARGE WARNING"
+msgstr "LADDNINGSVARNING"
+
+#: ui_home.cpp:218
+msgid "EGR SYSTEM"
+msgstr "EGR-SYSTEM"
+
+#: ui_home.cpp:221
+msgid "ENGINE WARNING 1"
+msgstr "MOTORVARNING 1"
+
+#: ui_home.cpp:221
+msgid "ENGINE WARNING 2"
+msgstr "MOTORVARNING 2"
+
+#: ui_home.cpp:221
+msgid "MAINTENANCE NEEDED"
+msgstr "SERVICE BEHÖVS"
+
+#: ui_home.cpp:221
+msgid "ENGINE COMM ERROR"
+msgstr "FEL I MOTORKOMMUNIKATION"
+
+#: ui_home.cpp:222
+msgid "ENGINE SHUTTING DOWN"
+msgstr "MOTORN STÄNGS AV"
 
 #, c-format
-#: ui_home.cpp:277 ui_power.cpp:341
-msgid "Today %.2f kWh"
-msgstr "Idag %.2f kWh"
+#: ui_home.cpp:256
+msgid "%sRPM %d"
+msgstr "%sVARVTAL %d"
 
-#: ui_power.cpp:151
+#, c-format
+#: ui_home.cpp:260
+msgid "%sCOOLANT %.0f °C"
+msgstr "%sKYLVÄTSKA %.0f °C"
+
+#, c-format
+#: ui_home.cpp:264
+msgid "%sOIL PRESSURE %.1f bar"
+msgstr "%sOLJETRYCK %.1f bar"
+
+#, c-format
+#: ui_home.cpp:268
+msgid "%sALTERNATOR %.1f V"
+msgstr "%sGENERATOR %.1f V"
+
+#: ui_home.cpp:290
+msgid "FAULT"
+msgstr "FEL"
+
+#: ui_home.cpp:351
+msgid "DEPTH"
+msgstr "DJUP"
+
+#: ui_home.cpp:356
+msgid "SPEED"
+msgstr "FART"
+
+#: ui_home.cpp:379 ui_home.cpp:527
+msgid "ENGINE"
+msgstr "MOTOR"
+
+#: ui_home.cpp:393
+msgid "Alt"
+msgstr "Gen"
+
+#: ui_home.cpp:422
+msgid "BATTERY"
+msgstr "BATTERI"
+
+#: ui_home.cpp:435
+msgid "VOLTS"
+msgstr "VOLT"
+
+#: ui_home.cpp:443
+msgid "TANKS"
+msgstr "TANKAR"
+
+#: ui_home.cpp:444
+msgid "No tanks"
+msgstr "Inga tankar"
+
+#: ui_home.cpp:520
+msgid "ENGINES"
+msgstr "MOTORER"
+
+#, c-format
+#: ui_home.cpp:562 ui_home.cpp:577
+msgid "%.1f bar"
+msgstr "%.1f bar"
+
+#: ui_home.cpp:595
+msgid "below transducer"
+msgstr "under givaren"
+
+#: ui_home.cpp:595
+msgid "below surface"
+msgstr "under ytan"
+
+#: ui_home.cpp:595
+msgid "below keel"
+msgstr "under kölen"
+
+#, c-format
+#: ui_home.cpp:599
+msgid "DEPTH %.1f m"
+msgstr "DJUP %.1f m"
+
+#: ui_home.cpp:614 web_page.h:263
+msgid "log"
+msgstr "logg"
+
+#, c-format
+#: ui_home.cpp:622
+msgid "SOG %.1f kn"
+msgstr "SOG %.1f kn"
+
+#, c-format
+#: ui_home.cpp:667
+msgid "BATTERY %.2f V"
+msgstr "BATTERI %.2f V"
+
+#, c-format
+#: ui_home.cpp:729
+msgid "+%d more"
+msgstr "+%d till"
+
+#: ui_home.cpp:734
+msgid "tap = ack"
+msgstr "tryck = kvittera"
+
+#: ui_n2k_common.cpp:100
+msgid "Fresh"
+msgstr "Färsk"
+
+#: ui_n2k_common.cpp:100
+msgid "Grey"
+msgstr "Grå"
+
+#: ui_n2k_common.cpp:100
+msgid "Live"
+msgstr "Fisk"
+
+#: ui_n2k_common.cpp:100
+msgid "Black"
+msgstr "Svart"
+
+#: ui_n2k_settings.cpp:29
+msgid "Gauge min"
+msgstr "Skala min"
+
+#: ui_n2k_settings.cpp:29
+msgid "Gauge max"
+msgstr "Skala max"
+
+#: ui_n2k_settings.cpp:29
+msgid "Warn low"
+msgstr "Varning låg"
+
+#: ui_n2k_settings.cpp:29
+msgid "Warn high"
+msgstr "Varning hög"
+
+#: ui_n2k_settings.cpp:29
+msgid "Alarm low"
+msgstr "Larm låg"
+
+#: ui_n2k_settings.cpp:29
+msgid "Alarm high"
+msgstr "Larm hög"
+
+#: ui_n2k_settings.cpp:61
+msgid "level"
+msgstr "nivå"
+
+#: ui_n2k_settings.cpp:61
+msgid "capacity"
+msgstr "volym"
+
+#, c-format
+#: ui_n2k_settings.cpp:63
+msgid "%s  (engine #%u)"
+msgstr "%s  (motor #%u)"
+
+#, c-format
+#: ui_n2k_settings.cpp:65
+msgid "Temperature src %u #%u"
+msgstr "Temperatur källa %u #%u"
+
+#, c-format
+#: ui_n2k_settings.cpp:76
+msgid "Device %u"
+msgstr "Enhet %u"
+
+#, c-format
+#: ui_n2k_settings.cpp:80
+msgid "%s device"
+msgstr "%s-enhet"
+
+#, c-format
+#: ui_n2k_settings.cpp:81
+msgid "Mfr %u device"
+msgstr "Enhet från tillverkare %u"
+
+#: ui_n2k_settings.cpp:118
+msgid "Too many custom limits - reset some first"
+msgstr "För många egna gränser - återställ några först"
+
+#: ui_n2k_settings.cpp:169
+msgid "custom"
+msgstr "egen"
+
+#: ui_n2k_settings.cpp:169
+msgid "default"
+msgstr "standard"
+
+#: ui_n2k_settings.cpp:182
+msgid "required"
+msgstr "krävs"
+
+#: ui_n2k_settings.cpp:182
+msgid "off"
+msgstr "av"
+
+#: ui_n2k_settings.cpp:192
+msgid "Empty warn/alarm field = off"
+msgstr "Tomt varnings-/larmfält = av"
+
+#: ui_n2k_settings.cpp:199 ui_settings.cpp:794 ui_settings.cpp:837 ui_victron_settings.cpp:196
+msgid "Save"
+msgstr "Spara"
+
+#: ui_n2k_settings.cpp:200
+msgid "Defaults"
+msgstr "Standard"
+
+#: ui_n2k_settings.cpp:201 ui_settings.cpp:544 ui_settings.cpp:840 ui_victron_settings.cpp:199
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: ui_n2k_settings.cpp:237
+msgid "No NMEA 2000 traffic received yet"
+msgstr "Ingen NMEA 2000-trafik mottagen än"
+
+#, c-format
+#: ui_n2k_settings.cpp:278
+msgid "%lu msg"
+msgstr "%lu medd"
+
+#: ui_n2k_settings.cpp:316
+msgid "not decoded"
+msgstr "avkodas inte"
+
+#: ui_n2k_settings.cpp:381 ui_settings.cpp:744 ui_settings.cpp:852
+msgid "NMEA 2000"
+msgstr "NMEA 2000"
+
+#: ui_n2k_settings.cpp:383
+msgid "NMEA 2000 devices"
+msgstr "NMEA 2000-enheter"
+
+#: ui_n2k_settings.cpp:391
+msgid "= tap to set gauge range and limits (orange = custom)"
+msgstr "= tryck för att ställa in skala och gränser (orange = egna)"
+
+#: ui_nav.cpp:35
+msgid "Depth (below transducer)"
+msgstr "Djup (under givaren)"
+
+#: ui_nav.cpp:36
+msgid "Depth (below surface)"
+msgstr "Djup (under ytan)"
+
+#: ui_nav.cpp:36
+msgid "Depth (below keel)"
+msgstr "Djup (under kölen)"
+
+#: ui_nav.cpp:89
+msgid "Position"
+msgstr "Position"
+
+#: ui_power.cpp:152
 msgid "PV charger"
 msgstr "Solladdare"
 
-#: ui_power.cpp:152 victron.cpp:33
+#: ui_power.cpp:153 victron.cpp:33
 msgid "DC-DC"
 msgstr "DC-DC"
 
-#: ui_power.cpp:153
+#: ui_power.cpp:154
 msgid "Shore charger"
 msgstr "Landström"
 
-#: ui_power.cpp:154 victron.cpp:32
+#: ui_power.cpp:155 victron.cpp:32 web_page.h:245
 msgid "Inverter"
 msgstr "Växelriktare"
 
-#: ui_power.cpp:156
+#: ui_power.cpp:157
 msgid "DC loads"
 msgstr "DC-förbrukare"
 
-#: ui_power.cpp:179
+#: ui_power.cpp:180
 msgid "History"
 msgstr "Historik"
 
-#: ui_power.cpp:189
+#: ui_power.cpp:190
 msgid ""
 "No Victron devices yet.\n"
 "Add them under Settings."
@@ -825,167 +1376,91 @@ msgstr ""
 "Inga Victron-enheter än.\n"
 "Lägg till dem under Inställningar."
 
-#: ui_power.cpp:332
+#: ui_power.cpp:333
 msgid "PV chargers"
 msgstr "Solladdare"
 
 #, c-format
-#: ui_power.cpp:338
+#: ui_power.cpp:339
 msgid "%d chargers"
 msgstr "%d laddare"
 
 #, c-format
-#: ui_power.cpp:374
+#: ui_power.cpp:342
+msgid "Today %.2f kWh"
+msgstr "Idag %.2f kWh"
+
+#, c-format
+#: ui_power.cpp:375
 msgid "In %.2f V"
 msgstr "In %.2f V"
 
 #, c-format
-#: ui_power.cpp:405
+#: ui_power.cpp:406
 msgid "%dh %02dm left"
 msgstr "%dh %02dm kvar"
 
-#: ui_power.cpp:433
+#: ui_power.cpp:409 web_page.h:210 web_page.h:245
+msgid "Charging"
+msgstr "Laddar"
+
+#: ui_power.cpp:434
 msgid "No battery monitor"
 msgstr "Ingen batterimonitor"
 
 #, c-format
-#: ui_power.cpp:445
+#: ui_power.cpp:446
 msgid "%.0f VA"
 msgstr "%.0f VA"
 
-#: ui_power.cpp:454
+#: ui_power.cpp:455
 msgid "ECO (search)"
 msgstr "ECO (söker)"
 
-#: ui_power.cpp:481
+#: ui_power.cpp:482
 msgid "Calc. excl. DC-DC, incl. inv."
 msgstr "Beräknat, utan DC-DC, med växelr."
 
-#: ui_power.cpp:482
+#: ui_power.cpp:483
 msgid "Calculated, excl. DC-DC"
 msgstr "Beräknat, utan DC-DC"
 
-#: ui_power.cpp:483
+#: ui_power.cpp:484
 msgid "Calculated, incl. inverter"
 msgstr "Beräknat, med växelriktare"
 
-#: ui_power.cpp:484
+#: ui_power.cpp:485
 msgid "Calculated"
 msgstr "Beräknat"
 
-#: ui_relays.cpp:17
-msgid ""
-"Relays are switched off.\n"
-"Switch them on under Settings."
-msgstr ""
-"Reläerna är avstängda.\n"
-"Slå på dem under Inställningar."
-
-#: ui_relays.cpp:18
-msgid ""
-"No relay board set up.\n"
-"Choose its I2C address under Settings."
-msgstr ""
-"Inget reläkort inställt.\n"
-"Välj dess I2C-adress under Inställningar."
-
-#, c-format
-#: ui_relays.cpp:19
-msgid "No answer from PCF8574 at 0x%02X"
-msgstr "Inget svar från PCF8574 på 0x%02X"
-
-#, c-format
-#: ui_relays.cpp:20
-msgid "PCF8574 at 0x%02X"
-msgstr "PCF8574 på 0x%02X"
-
-#, c-format
-#: ui_relays.cpp:137
-msgid "Relay %d"
-msgstr "Relä %d"
-
-#: ui_relays.cpp:148
-msgid "Relays (PCF8574)"
-msgstr "Reläer (PCF8574)"
-
-#: ui_relays.cpp:149
-msgid "Use the relay board"
-msgstr "Använd reläkortet"
-
-#: ui_relays.cpp:152
-msgid "I2C address"
-msgstr "I2C-adress"
-
-#: ui_relays.cpp:156
-msgid "Not used"
-msgstr "Används inte"
-
-#: ui_relays.cpp:162
-msgid "Active low (most relay boards)"
-msgstr "Aktiv låg (de flesta reläkort)"
-
-#: ui_relays.cpp:168
-msgid "Number of relays"
-msgstr "Antal reläer"
-
-#: ui_relays.cpp:179
-msgid "Relay name"
-msgstr "Reläets namn"
-
-#: ui_relays.cpp:190
-msgid "No I2C devices found"
-msgstr "Inga I2C-enheter hittades"
-
-#: ui_relays.cpp:194
-msgid "I2C devices"
-msgstr "I2C-enheter"
-
-#: ui_relays.cpp:195
-msgid "Scan I2C bus"
-msgstr "Sök på I2C-bussen"
-
-#: ui_schedule.cpp:63
-msgid "No relays or Shelly devices"
-msgstr "Inga reläer eller Shelly-enheter"
-
-#: ui_schedule.cpp:64
-msgid "Add a relay board or a Shelly device first."
-msgstr "Lägg till ett reläkort eller en Shelly-enhet först."
-
-#: ui_schedule.cpp:85
-msgid "Times must look like 07:30"
-msgstr "Tider skrivs som 07:30"
-
-#: ui_schedule.cpp:113
-msgid "Schedules"
-msgstr "Scheman"
-
-#: ui_schedule.cpp:118
-msgid "One schedule per relay or Shelly device. A window may cross midnight. Switching by hand holds until the next scheduled change."
-msgstr "Ett schema per relä eller Shelly-enhet. Ett tidsfönster får gå över midnatt. Manuell styrning gäller till nästa schemalagda ändring."
-
-#: ui_schedule.cpp:125
-msgid "Use a schedule for this one"
-msgstr "Använd schema för den här"
-
-#: ui_schedule.cpp:154 ui_settings.cpp:772 ui_settings.cpp:815 ui_victron_settings.cpp:196
-msgid "Save"
-msgstr "Spara"
-
-#: ui_schedule.cpp:155
-msgid "Back on schedule"
-msgstr "Tillbaka till schemat"
-
-#: ui_settings.cpp:33
+#: ui_settings.cpp:36
 msgid "Scan and choose a network first"
 msgstr "Sök och välj ett nätverk först"
 
+#, c-format
 #: ui_settings.cpp:62
+msgid "Remembered: %s"
+msgstr "Sparade: %s"
+
+#: ui_settings.cpp:63
+msgid "No networks remembered yet. One is remembered once it connects."
+msgstr "Inga sparade nätverk än. Ett nätverk sparas när det har anslutit."
+
+#, c-format
+#: ui_settings.cpp:80
+msgid "Left %s: no longer remembered"
+msgstr "Lämnade %s: inte längre sparat"
+
+#: ui_settings.cpp:83
+msgid "Choose a remembered network to leave"
+msgstr "Välj ett sparat nätverk att lämna"
+
+#: ui_settings.cpp:102
 msgid "Web server switched off. Nothing is served, and about 12 kB of memory is freed."
 msgstr "Webbservern är avstängd. Inget visas, och ungefär 12 kB minne frigörs."
 
 #, c-format
-#: ui_settings.cpp:65
+#: ui_settings.cpp:107
 msgid ""
 "\"%s\" at http://%s.local/ on the same WiFi.\n"
 "%s%s"
@@ -993,44 +1468,40 @@ msgstr ""
 "\"%s\" på http://%s.local/ i samma WiFi.\n"
 "%s%s"
 
-#: ui_settings.cpp:66
+#: ui_settings.cpp:108
 msgid "Password required."
 msgstr "Lösenord krävs."
 
-#: ui_settings.cpp:66
+#: ui_settings.cpp:108
 msgid "No password: anyone on the WiFi can view the page."
 msgstr "Inget lösenord: alla i nätverket kan se sidan."
 
-#: ui_settings.cpp:67
-msgid "Switching allowed."
-msgstr "Styrning tillåten."
-
 #, c-format
-#: ui_settings.cpp:125
+#: ui_settings.cpp:161
 msgid "Ruuvi %s  (%s)"
 msgstr "Ruuvi %s  (%s)"
 
 #, c-format
-#: ui_settings.cpp:127 ui_settings.cpp:183
+#: ui_settings.cpp:163 ui_settings.cpp:219
 msgid "Ruuvi %s"
 msgstr "Ruuvi %s"
 
-#: ui_settings.cpp:157
+#: ui_settings.cpp:193
 msgid "No tags added yet"
 msgstr "Inga givare tillagda än"
 
 #, c-format
-#: ui_settings.cpp:173
+#: ui_settings.cpp:209
 msgid "Max %d tags. Delete one first."
 msgstr "Max %d givare. Ta bort en först."
 
 #, c-format
-#: ui_settings.cpp:215
+#: ui_settings.cpp:251
 msgid "Max %d tags. Tap one above and delete it first."
 msgstr "Max %d givare. Tryck på en ovan och ta bort den först."
 
 #, c-format
-#: ui_settings.cpp:240
+#: ui_settings.cpp:276
 msgid ""
 "%s\n"
 "Ruuvi %s  -  %.1f°C"
@@ -1039,7 +1510,7 @@ msgstr ""
 "Ruuvi %s  -  %.1f°C"
 
 #, c-format
-#: ui_settings.cpp:242
+#: ui_settings.cpp:278
 msgid ""
 "%s\n"
 "Ruuvi %s  -  not heard"
@@ -1048,57 +1519,76 @@ msgstr ""
 "Ruuvi %s  -  inte hörd"
 
 #, c-format
-#: ui_settings.cpp:260
+#: ui_settings.cpp:296
 msgid "%sRuuvi %s   %.1f°"
 msgstr "%sRuuvi %s   %.1f°"
 
 #, c-format
-#: ui_settings.cpp:261
+#: ui_settings.cpp:297
 msgid "%sRuuvi %s"
 msgstr "%sRuuvi %s"
 
-#: ui_settings.cpp:268 ui_settings.cpp:367 ui_settings.cpp:794 ui_settings.cpp:842
-#: ui_shelly.cpp:239 ui_shelly.cpp:295 ui_victron_settings.cpp:169 ui_victron_settings.cpp:248
+#: ui_settings.cpp:304 ui_settings.cpp:816 ui_victron_settings.cpp:169 ui_victron_settings.cpp:248
 msgid "Searching..."
 msgstr "Söker..."
 
 #, c-format
-#: ui_settings.cpp:278
+#: ui_settings.cpp:314
 msgid "Brightness: %d%%"
 msgstr "Ljusstyrka: %d%%"
 
-#: ui_settings.cpp:279
+#: ui_settings.cpp:315
 msgid "Screen saver brightness: off"
 msgstr "Ljusstyrka i skärmsläckaren: av"
 
 #, c-format
-#: ui_settings.cpp:280
+#: ui_settings.cpp:316
 msgid "Screen saver brightness: %d%%"
 msgstr "Ljusstyrka i skärmsläckaren: %d%%"
 
-#: ui_settings.cpp:299
-msgid "Update sensors: continuously (1 s)"
-msgstr "Uppdatera givare: hela tiden (1 s)"
+#, c-format
+#: ui_settings.cpp:347
+msgid "Update sensors: every %d s"
+msgstr "Uppdatera givare: var %d s"
 
 #, c-format
-#: ui_settings.cpp:300
-msgid "Update sensors: every %d s"
-msgstr "Uppdatera givare: var %d:e s"
+#: ui_settings.cpp:349
+msgid "Update sensors: every %d min"
+msgstr "Uppdatera givare: var %d min"
 
-#: ui_settings.cpp:381
-msgid "CABBY"
-msgstr "CABBY"
+#, c-format
+#: ui_settings.cpp:390
+msgid ""
+"%s\n"
+"%lu messages, %d devices, %d PGNs\n"
+"Engine tab: %s (instance %u)"
+msgstr ""
+"%s\n"
+"%lu meddelanden, %d enheter, %d PGN\n"
+"Motorfliken: %s (instans %u)"
 
-#: ui_settings.cpp:411
+#: ui_settings.cpp:391
+msgid "Receiving"
+msgstr "Tar emot"
+
+#: ui_settings.cpp:391
+msgid "No NMEA 2000 data"
+msgstr "Ingen NMEA 2000-data"
+
+#: ui_settings.cpp:402
+msgid "BOAT"
+msgstr "BÅT"
+
+#: ui_settings.cpp:432
 msgid "Onboard battery: tap Check battery"
 msgstr "Kortets batteri: tryck på Kontrollera batteri"
 
-#: ui_settings.cpp:415
+#: ui_settings.cpp:436
 msgid "Onboard battery: none connected (running on external power)"
 msgstr "Kortets batteri: inget anslutet (går på extern ström)"
 
 #, c-format
-#: ui_settings.cpp:418
+#: ui_settings.cpp:440
 msgid ""
 "Onboard battery: %d%%  (%d.%02d V)%s\n"
 "%s"
@@ -1106,66 +1596,66 @@ msgstr ""
 "Kortets batteri: %d%%  (%d.%02d V)%s\n"
 "%s"
 
-#: ui_settings.cpp:419
+#: ui_settings.cpp:441
 msgid "charging"
 msgstr "laddar"
 
-#: ui_settings.cpp:420
-msgid "SW6106 found: light-load shutdown disabled"
-msgstr "SW6106 hittad: avstängning vid låg last avslagen"
+#: ui_settings.cpp:442
+msgid "Charger: charging"
+msgstr "Laddare: laddar"
 
-#: ui_settings.cpp:421
-msgid "No SW6106 on this board"
-msgstr "Ingen SW6106 på det här kortet"
+#: ui_settings.cpp:442
+msgid "Charger: not charging (full, or no USB power)"
+msgstr "Laddare: laddar inte (fullt, eller ingen USB-ström)"
+
+#: ui_settings.cpp:443
+msgid "Charger: no reading"
+msgstr "Laddare: ingen avläsning"
 
 #, c-format
-#: ui_settings.cpp:439
+#: ui_settings.cpp:455
 msgid ""
-"On battery: WiFi and Bluetooth off, screen at 10%%, last readings kept.\n"
+"On battery: WiFi off, sensors read every 6 minutes, screen dimmed until touched.\n"
 "Shuts down at %d%%."
 msgstr ""
-"På batteri: WiFi och Bluetooth av, skärmen på 10%%, senaste värden visas.\n"
+"På batteri: WiFi av, givarna läses var 6:e minut, skärmen nedtonad tills du rör den.\n"
 "Stänger av vid %d%%."
 
-#: ui_settings.cpp:440
+#: ui_settings.cpp:456
 msgid "Battery mode off: the board keeps running normally until the cell is flat."
 msgstr "Batteriläge av: kortet går som vanligt tills cellen är tom."
 
 #, c-format
-#: ui_settings.cpp:475
+#: ui_settings.cpp:491
 msgid "Battery: warning below %d%%, alarm below %d%%%s"
 msgstr "Batteri: varning under %d%%, larm under %d%%%s"
 
-#: ui_settings.cpp:476
+#: ui_settings.cpp:492
 msgid "Wind warning off"
 msgstr "Vindvarning av"
 
 #, c-format
-#: ui_settings.cpp:479
+#: ui_settings.cpp:495
 msgid "Wind warning at %d m/s"
 msgstr "Vindvarning vid %d m/s"
 
-#: ui_settings.cpp:528 ui_settings.cpp:818 ui_victron_settings.cpp:199
-msgid "Cancel"
-msgstr "Avbryt"
-
-#: ui_settings.cpp:528
+#: ui_settings.cpp:544
 msgid "Yes"
 msgstr "Ja"
 
-#: ui_settings.cpp:593 ui_settings.cpp:1033
+#: ui_settings.cpp:616 ui_settings.cpp:1059
 msgid "Restart"
 msgstr "Starta om"
 
-#: ui_settings.cpp:593
+#: ui_settings.cpp:616
 msgid "Restart the board now?"
 msgstr "Starta om kortet nu?"
 
-#: ui_settings.cpp:597 ui_settings.cpp:1034
+#: ui_settings.cpp:620 ui_settings.cpp:1060
 msgid "Shut down"
 msgstr "Stäng av"
 
-#: ui_settings.cpp:597
+#: ui_settings.cpp:620
 msgid ""
 "Switch the display off?\n"
 "\n"
@@ -1175,22 +1665,22 @@ msgstr ""
 "\n"
 "Kortet går i viloläge och startar bara igen med reset-knappen (eller om strömmen bryts)."
 
-#: ui_settings.cpp:601 ui_settings.cpp:1035
+#: ui_settings.cpp:624 ui_settings.cpp:1061
 msgid "Full reset"
 msgstr "Fabriksåterställning"
 
-#: ui_settings.cpp:602
+#: ui_settings.cpp:625
 msgid ""
 "Erase every setting?\n"
 "\n"
-"WiFi, weather location, RuuviTags, Victron devices and keys, relays, Shelly and the web password are all lost. The board restarts afterwards."
+"WiFi, weather location, RuuviTags, Victron devices and keys, NMEA 2000 settings and limits and the web password are all lost. The board restarts afterwards."
 msgstr ""
 "Radera alla inställningar?\n"
 "\n"
-"WiFi, väderplats, RuuviTags, Victron-enheter och nycklar, reläer, Shelly och webblösenordet försvinner. Kortet startar om efteråt."
+"WiFi, väderort, RuuviTags, Victron-enheter och nycklar, NMEA 2000-inställningar och gränser samt webblösenordet försvinner. Kortet startar om efteråt."
 
 #, c-format
-#: ui_settings.cpp:611
+#: ui_settings.cpp:634
 msgid ""
 "%s\n"
 "%s, %u kB"
@@ -1198,192 +1688,200 @@ msgstr ""
 "%s\n"
 "%s, %u kB"
 
-#: ui_settings.cpp:614
+#: ui_settings.cpp:637
 msgid "Insert a card and tap Mount."
 msgstr "Sätt i ett kort och tryck på Montera."
 
-#: ui_settings.cpp:614
+#: ui_settings.cpp:637
 msgid "The log is kept in memory and readable at /log."
 msgstr "Loggen hålls i minnet och kan läsas på /log."
 
-#: ui_settings.cpp:619
+#: ui_settings.cpp:642
 msgid "Already mounted"
 msgstr "Redan monterat"
 
 #, c-format
-#: ui_settings.cpp:638
+#: ui_settings.cpp:661
 msgid "Deleted %d old log file(s)"
 msgstr "Tog bort %d gamla loggfiler"
 
-#: ui_settings.cpp:658
+#: ui_settings.cpp:681
 msgid "Measurements are not being logged."
 msgstr "Mätvärden loggas inte."
 
-#: ui_settings.cpp:676
+#: ui_settings.cpp:699
 msgid "Settings saved to /settings.json"
 msgstr "Inställningarna sparade i /settings.json"
 
-#: ui_settings.cpp:676
+#: ui_settings.cpp:699
 msgid "Backup failed - is a card inserted?"
 msgstr "Säkerhetskopian misslyckades - sitter det ett kort i?"
 
-#: ui_settings.cpp:682
+#: ui_settings.cpp:705
 msgid "Settings restored - restarting..."
 msgstr "Inställningarna återställda - startar om..."
 
-#: ui_settings.cpp:687
+#: ui_settings.cpp:710
 msgid "Restore failed - no /settings.json on the card?"
 msgstr "Återställningen misslyckades - saknas /settings.json på kortet?"
 
-#: ui_settings.cpp:725 ui_settings.cpp:745 ui_settings.cpp:843
+#: ui_settings.cpp:742 ui_settings.cpp:763
 msgid "Connect"
 msgstr "Anslut"
 
-#: ui_settings.cpp:726
+#: ui_settings.cpp:743
 msgid "Sensors"
 msgstr "Givare"
 
-#: ui_settings.cpp:727
-msgid "Control"
-msgstr "Styrning"
-
-#: ui_settings.cpp:728
+#: ui_settings.cpp:745
 msgid "Device"
 msgstr "Enhet"
 
-#: ui_settings.cpp:731 ui_shelly.cpp:217
+#: ui_settings.cpp:748
 msgid "WiFi"
 msgstr "WiFi"
 
-#: ui_settings.cpp:737
+#: ui_settings.cpp:754
 msgid "Scan"
 msgstr "Sök"
 
-#: ui_settings.cpp:739
+#: ui_settings.cpp:757 web.cpp:225
 msgid "Password"
 msgstr "Lösenord"
 
-#: ui_settings.cpp:752
+#: ui_settings.cpp:764
+msgid "Leave"
+msgstr "Lämna"
+
+#: ui_settings.cpp:775
 msgid "Web page"
 msgstr "Webbsida"
 
-#: ui_settings.cpp:758
+#: ui_settings.cpp:781
 msgid "Name of the page"
 msgstr "Sidans namn"
 
-#: ui_settings.cpp:763
+#: ui_settings.cpp:786
 msgid "Run the web server"
 msgstr "Kör webbservern"
 
-#: ui_settings.cpp:764
-msgid "Remote admin: switch relays and Shelly from the web page"
-msgstr "Fjärrstyrning: slå om reläer och Shelly från webbsidan"
-
-#: ui_settings.cpp:767
+#: ui_settings.cpp:789
 msgid "Password (empty = no login)"
 msgstr "Lösenord (tomt = ingen inloggning)"
 
-#: ui_settings.cpp:776
+#: ui_settings.cpp:798
 msgid "Weather location"
 msgstr "Plats för väder"
 
-#: ui_settings.cpp:778
+#: ui_settings.cpp:800
 msgid "City (or City, Country)"
 msgstr "Ort (eller Ort, Land)"
 
-#: ui_settings.cpp:781
+#: ui_settings.cpp:803
 msgid "Set"
 msgstr "Välj"
 
-#: ui_settings.cpp:788
+#: ui_settings.cpp:810
 msgid "Temperature (RuuviTags)"
 msgstr "Temperatur (RuuviTags)"
 
-#: ui_settings.cpp:789
+#: ui_settings.cpp:811
 msgid "Read RuuviTags"
 msgstr "Läs RuuviTags"
 
-#: ui_settings.cpp:795 ui_shelly.cpp:248 ui_victron_settings.cpp:170
+#: ui_settings.cpp:817 ui_victron_settings.cpp:170
 msgid "Add"
 msgstr "Lägg till"
 
-#: ui_settings.cpp:811
+#: ui_settings.cpp:833
 msgid "Name, e.g. Inside"
 msgstr "Namn, t.ex. Inne"
 
-#: ui_settings.cpp:816 ui_victron_settings.cpp:197
+#: ui_settings.cpp:838 ui_victron_settings.cpp:197
 msgid "Delete"
 msgstr "Ta bort"
 
-#: ui_settings.cpp:828
-msgid "Battery (BMS)"
-msgstr "Batteri (BMS)"
+#: ui_settings.cpp:857
+msgid "Devices, gauge ranges and limits"
+msgstr "Enheter, skalor och gränser"
 
-#: ui_settings.cpp:829
-msgid "Read the battery BMS"
-msgstr "Läs batteriets BMS"
+#: ui_settings.cpp:861
+msgid "Every device on the bus, grouped by PGN. Tap a value to set its gauge range and warning/alarm limits."
+msgstr "Alla enheter på bussen, grupperade per PGN. Tryck på ett värde för att ställa in skala och varnings-/larmgränser."
 
-#: ui_settings.cpp:834
-msgid "Close the battery's phone app first: it accepts only one connection. Likely batteries are listed first."
-msgstr "Stäng batteriets app i telefonen först: den tar bara emot en anslutning. Troliga batterier visas först."
+#: ui_settings.cpp:863
+msgid "Engines"
+msgstr "Motorer"
 
-#: ui_settings.cpp:836
-msgid "Battery reading is switched off in the firmware (ENABLE_BMS in app.h). The ECO-WORTHY protocol is not fully decoded yet."
-msgstr "Batteriavläsning är avstängd i firmware (ENABLE_BMS i app.h). ECO-WORTHY-protokollet är inte helt avkodat än."
+#: ui_settings.cpp:864
+msgid "Twin engines: start page shows port and starboard RPM"
+msgstr "Dubbla motorer: startsidan visar babords och styrbords varvtal"
 
-#: ui_settings.cpp:852
+#: ui_settings.cpp:868
+msgid "The engine shown on the Engine tab is chosen on that tab. Engine and tank names can be changed from the web page (/api/n2k/set)."
+msgstr "Motorn som visas på motorfliken väljs på den fliken. Motor- och tanknamn kan ändras från webbsidan (/api/n2k/set)."
+
+#: ui_settings.cpp:872
 msgid "Language"
 msgstr "Språk"
 
-#: ui_settings.cpp:857
+#: ui_settings.cpp:877
 msgid "Language on the display. The board restarts to change it."
 msgstr "Språk på skärmen. Kortet startar om för att byta."
 
-#: ui_settings.cpp:867
+#: ui_settings.cpp:887 web_page.h:184
 msgid "Display"
 msgstr "Skärm"
 
-#: ui_settings.cpp:875
+#: ui_settings.cpp:895
 msgid "Sensor scan interval"
 msgstr "Avläsningsintervall för givare"
 
-#: ui_settings.cpp:883
+#: ui_settings.cpp:899
+msgid "Scan now"
+msgstr "Sök nu"
+
+#: ui_settings.cpp:905
+msgid "Every 10 s while Settings is open, so new devices show up."
+msgstr "Var 10:e s medan Inställningar är öppet, så att nya enheter syns."
+
+#: ui_settings.cpp:910
 msgid "SD card"
 msgstr "SD-kort"
 
-#: ui_settings.cpp:884
+#: ui_settings.cpp:911
 msgid "Write the log to the card"
 msgstr "Skriv loggen till kortet"
 
-#: ui_settings.cpp:891
+#: ui_settings.cpp:918
 msgid "Mount"
 msgstr "Montera"
 
-#: ui_settings.cpp:892
+#: ui_settings.cpp:919
 msgid "Eject"
 msgstr "Mata ut"
 
-#: ui_settings.cpp:896
+#: ui_settings.cpp:923
 msgid "Probe card"
 msgstr "Testa kortet"
 
-#: ui_settings.cpp:900
+#: ui_settings.cpp:927
 msgid "New log"
 msgstr "Ny logg"
 
-#: ui_settings.cpp:901
+#: ui_settings.cpp:928
 msgid "Delete old logs"
 msgstr "Ta bort gamla loggar"
 
-#: ui_settings.cpp:905
+#: ui_settings.cpp:932
 msgid "Log measurements to /data.csv"
 msgstr "Logga mätvärden till /data.csv"
 
-#: ui_settings.cpp:907
+#: ui_settings.cpp:934
 msgid "Every"
 msgstr "Var"
 
-#: ui_settings.cpp:909
+#: ui_settings.cpp:936
 msgid ""
 "1 min\n"
 "5 min\n"
@@ -1395,218 +1893,132 @@ msgstr ""
 "15 min\n"
 "60 min"
 
-#: ui_settings.cpp:922
+#: ui_settings.cpp:949
 msgid "Back up settings"
 msgstr "Säkerhetskopiera"
 
-#: ui_settings.cpp:923
+#: ui_settings.cpp:950
 msgid "Restore"
 msgstr "Återställ"
 
-#: ui_settings.cpp:928
+#: ui_settings.cpp:955
 msgid "Eject before pulling the card out. Files can be downloaded from the web page under /files. The backup contains WiFi and Victron keys, so keep the card safe. Restoring restarts the board."
 msgstr "Mata ut innan kortet tas ur. Filerna kan laddas ner från webbsidan under /files. Säkerhetskopian innehåller WiFi- och Victron-nycklar, så förvara kortet säkert. Återställning startar om kortet."
 
-#: ui_settings.cpp:933
-msgid "Slow the CPU while the screen sleeps"
-msgstr "Sakta ner processorn när skärmen sover"
-
-#: ui_settings.cpp:939
+#: ui_settings.cpp:965
 msgid "Check battery"
 msgstr "Kontrollera batteri"
 
-#: ui_settings.cpp:941
+#: ui_settings.cpp:967
 msgid "Keep running on the battery when power is lost"
 msgstr "Fortsätt på batteriet när strömmen försvinner"
 
-#: ui_settings.cpp:945
+#: ui_settings.cpp:971
 msgid "Shut down at"
 msgstr "Stäng av vid"
 
-#: ui_settings.cpp:951
-msgid "The web page keeps working under the screen saver: WiFi modem sleep is used only while the web server is off, and a visit brings the CPU back to full speed. Tabs that are not on screen are not redrawn."
-msgstr "Webbsidan fungerar även när skärmsläckaren är på: WiFi-modemets viloläge används bara när webbservern är avstängd, och ett besök ger processorn full fart igen. Flikar som inte visas ritas inte om."
+#: ui_settings.cpp:977
+msgid "The CPU always runs at full speed (slowing it froze the display). WiFi modem sleep is used only while the web server is off. Tabs that are not on screen are not redrawn."
+msgstr "Processorn går alltid på full fart (att sakta ner den frös skärmen). WiFi-modemets viloläge används bara när webbservern är avstängd. Flikar som inte visas ritas inte om."
 
-#: ui_settings.cpp:954
+#: ui_settings.cpp:980
 msgid "Starting screen"
 msgstr "Startskärm"
 
-#: ui_settings.cpp:958
+#: ui_settings.cpp:984
 msgid "Shown while the board starts. Set the time to 0 to skip it."
 msgstr "Visas medan kortet startar. Sätt tiden till 0 för att hoppa över den."
 
-#: ui_settings.cpp:961
+#: ui_settings.cpp:987
 msgid "Text"
 msgstr "Text"
 
-#: ui_settings.cpp:976
+#: ui_settings.cpp:1002
 msgid "Red"
 msgstr "Röd"
 
-#: ui_settings.cpp:978
+#: ui_settings.cpp:1004
 msgid "Green"
 msgstr "Grön"
 
-#: ui_settings.cpp:980
+#: ui_settings.cpp:1006
 msgid "Blue"
 msgstr "Blå"
 
-#: ui_settings.cpp:982
+#: ui_settings.cpp:1008
 msgid "Seconds shown"
 msgstr "Sekunder som den visas"
 
-#: ui_settings.cpp:986
+#: ui_settings.cpp:1012
 msgid "Alarms"
 msgstr "Larm"
 
-#: ui_settings.cpp:987
-msgid "Show warnings and alarms"
-msgstr "Visa varningar och larm"
+#: ui_settings.cpp:1013
+msgid "Battery, wind and system warnings"
+msgstr "Varningar för batteri, vind och system"
 
-#: ui_settings.cpp:988
+#: ui_settings.cpp:1014
 msgid "A new alarm wakes the screen"
 msgstr "Ett nytt larm väcker skärmen"
 
-#: ui_settings.cpp:989
+#: ui_settings.cpp:1015
 msgid "Warn when the SD card is missing"
 msgstr "Varna när SD-kortet saknas"
 
-#: ui_settings.cpp:993
-msgid "Temperatures are never alarmed on: the caravan may be left unheated and a tag can sit outside or in a fridge."
-msgstr "Temperaturer larmar aldrig: husvagnen kan stå ouppvärmd och en givare kan sitta ute eller i ett kylskåp."
+#: ui_settings.cpp:1019
+msgid "Engine, depth, tank and voltage limits are set per value under NMEA 2000. Temperatures are never alarmed on: the boat may be left unheated and a tag can sit outside or in a fridge."
+msgstr "Gränser för motor, djup, tankar och spänning ställs in per värde under NMEA 2000. Temperaturer larmar aldrig: båten kan stå ouppvärmd och en givare kan sitta ute eller i ett kylskåp."
 
-#: ui_settings.cpp:999
+#: ui_settings.cpp:1025
 msgid "Battery warning %"
 msgstr "Batterivarning %"
 
-#: ui_settings.cpp:1001
+#: ui_settings.cpp:1027
 msgid "Battery alarm %"
 msgstr "Batterilarm %"
 
-#: ui_settings.cpp:1003
+#: ui_settings.cpp:1029
 msgid "Wind warning m/s (0 = off)"
 msgstr "Vindvarning m/s (0 = av)"
 
-#: ui_settings.cpp:1008
+#: ui_settings.cpp:1034
 msgid "Debug"
 msgstr "Felsökning"
 
-#: ui_settings.cpp:1009
+#: ui_settings.cpp:1035
 msgid "Serial monitor: log everything to USB serial"
 msgstr "Seriell monitor: logga allt till USB-serieporten"
 
-#: ui_settings.cpp:1010
+#: ui_settings.cpp:1036
 msgid "Log memory, CPU and battery"
 msgstr "Logga minne, processor och batteri"
 
-#: ui_settings.cpp:1014
+#: ui_settings.cpp:1040
 msgid "Off: only faults (errors and warnings) are written to USB serial. The log on the web page (/log) and on the SD card always gets everything."
 msgstr "Av: bara problem (fel och varningar) skrivs till USB-serieporten. Loggen på webbsidan (/log) och på SD-kortet får alltid allt."
 
-#: ui_settings.cpp:1018
+#: ui_settings.cpp:1044 web_page.h:264
 msgid "About"
 msgstr "Om"
 
-#: ui_settings.cpp:1031
+#: ui_settings.cpp:1057
 msgid "System"
 msgstr "System"
 
-#: ui_settings.cpp:1041
+#: ui_settings.cpp:1067
 msgid "Each asks for confirmation first. Back up your settings to the card before a full reset."
 msgstr "Var och en frågar först. Säkerhetskopiera inställningarna till kortet före en fabriksåterställning."
 
-#, c-format
-#: ui_shelly.cpp:89
-msgid "%s  -  tap to retry"
-msgstr "%s  -  tryck för att försöka igen"
-
-#: ui_shelly.cpp:99
-msgid ""
-"No Shelly devices paired yet.\n"
-"Pair them under Settings."
-msgstr ""
-"Inga Shelly-enheter parkopplade än.\n"
-"Parkoppla dem under Inställningar."
-
-#: ui_shelly.cpp:100
-msgid ""
-"Shelly is switched off.\n"
-"Switch it on under Settings."
-msgstr ""
-"Shelly är avstängt.\n"
-"Slå på det under Inställningar."
-
-#: ui_shelly.cpp:117 ui_shelly.cpp:262
-msgid "Switched off: no Bluetooth traffic to Shelly devices."
-msgstr "Avstängt: ingen Bluetooth-trafik till Shelly-enheter."
-
-#: ui_shelly.cpp:132 ui_shelly.cpp:217
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
-#: ui_shelly.cpp:139
-msgid "Device removed"
-msgstr "Enheten borttagen"
-
-#: ui_shelly.cpp:150
-msgid "No devices paired yet"
-msgstr "Inga enheter parkopplade än"
-
-#: ui_shelly.cpp:160
-msgid "Type the Shelly's IP address, as shown in the Shelly app or your router."
-msgstr "Skriv in Shellyns IP-adress, som den visas i Shelly-appen eller i routern."
-
-#: ui_shelly.cpp:164
-msgid "Enable Bluetooth on the Shelly first; the board bonds with it on the first connection."
-msgstr "Slå på Bluetooth i Shellyn först; kortet parkopplar vid första anslutningen."
-
-#: ui_shelly.cpp:172
-msgid "Enter an IP address first"
-msgstr "Skriv in en IP-adress först"
-
-#, c-format
-#: ui_shelly.cpp:178 ui_shelly.cpp:199
-msgid "Max %d devices. Remove one first."
-msgstr "Max %d enheter. Ta bort en först."
-
-#: ui_shelly.cpp:182
-msgid "Added. It is read within a few seconds."
-msgstr "Tillagd. Den läses inom några sekunder."
-
-#: ui_shelly.cpp:203
-msgid "Added. The first connection pairs with the device; this can take a moment."
-msgstr "Tillagd. Första anslutningen parkopplar enheten; det kan ta en stund."
-
-#: ui_shelly.cpp:208
-msgid "Shelly (Bluetooth)"
-msgstr "Shelly (Bluetooth)"
-
-#: ui_shelly.cpp:209
-msgid "Use Shelly devices"
-msgstr "Använd Shelly-enheter"
-
-#: ui_shelly.cpp:214
-msgid "Pair plugs and switches over Bluetooth. Enable Bluetooth on the Shelly first; the board bonds with it on the first connection."
-msgstr "Parkoppla uttag och brytare via Bluetooth. Slå på Bluetooth i Shellyn först; kortet parkopplar vid första anslutningen."
-
-#: ui_shelly.cpp:240
-msgid "Pair"
-msgstr "Parkoppla"
-
-#: ui_shelly.cpp:244
-msgid "IP address"
-msgstr "IP-adress"
-
-#: ui_shelly.cpp:246 ui_victron_settings.cpp:187
-msgid "Name"
-msgstr "Namn"
+#: ui_tanks.cpp:171
+msgid "No tanks configured or seen on the bus"
+msgstr "Inga tankar inställda eller sedda på bussen"
 
 #: ui_temp.cpp:137 ui_temp.cpp:266
 msgid ""
-"No RuuviTags added yet.\n"
+"No sensors added.\n"
 "Add up to 3 under Settings."
 msgstr ""
-"Inga RuuviTags tillagda än.\n"
+"Inga sensorer tillagda.\n"
 "Lägg till upp till 3 under Inställningar."
 
 #: ui_temp.cpp:219
@@ -1660,6 +2072,10 @@ msgstr "Victron-enheter"
 #: ui_victron_settings.cpp:164
 msgid "In VictronConnect: enable Instant readout, then copy the key from Product info > Encryption data."
 msgstr "I VictronConnect: slå på Instant readout och kopiera sedan nyckeln från Product info > Encryption data."
+
+#: ui_victron_settings.cpp:187
+msgid "Name"
+msgstr "Namn"
 
 #: ui_victron_settings.cpp:190
 msgid "Encryption key (32 characters)"
@@ -1780,85 +2196,322 @@ msgid "Equalize"
 msgstr "Utjämning"
 
 #: victron.cpp:59
+msgid "Passthru"
+msgstr "Genomkoppling"
+
+#: victron.cpp:60
 msgid "Inverting"
 msgstr "Växelriktar"
 
-#: victron.cpp:60
+#: victron.cpp:61
+msgid "Assisting"
+msgstr "Assisterar"
+
+#: victron.cpp:62
 msgid "Power supply"
 msgstr "Strömförsörjning"
 
-#: victron.cpp:61
+#: victron.cpp:63
 msgid "Starting up"
 msgstr "Startar"
 
-#: victron.cpp:62
+#: victron.cpp:64
 msgid "Rep. absorption"
 msgstr "Upprepad absorption"
 
-#: victron.cpp:63
+#: victron.cpp:65
 msgid "Recondition"
 msgstr "Rekonditionering"
 
-#: victron.cpp:64
+#: victron.cpp:66
 msgid "BatterySafe"
 msgstr "BatterySafe"
 
-#: victron.cpp:65
+#: victron.cpp:67
 msgid "Ext. control"
 msgstr "Extern styrning"
 
-#: victron.cpp:76
+#: victron.cpp:77
+msgid "Short circuit"
+msgstr "Kortslutning"
+
+#: victron.cpp:78
 msgid "Overload"
 msgstr "Överlast"
 
-#: victron.cpp:77
+#: victron.cpp:79
 msgid "Low battery"
 msgstr "Lågt batteri"
 
-#: victron.cpp:78
+#: victron.cpp:80
 msgid "High battery"
 msgstr "Högt batteri"
 
-#: victron.cpp:79
+#: victron.cpp:81
 msgid "High temp"
 msgstr "Hög temp"
 
-#: victron.cpp:80
+#: victron.cpp:82
 msgid "Low temp"
 msgstr "Låg temp"
 
-#: victron.cpp:81
+#: victron.cpp:83
 msgid "DC ripple"
 msgstr "DC-rippel"
 
-#: victron.cpp:82
+#: victron.cpp:84
 msgid "Low AC volt."
 msgstr "Låg AC-spänning"
 
-#: victron.cpp:83
+#: victron.cpp:85
 msgid "High AC volt."
 msgstr "Hög AC-spänning"
 
-#: victron.cpp:84
+#: victron.cpp:86
 msgid "Alarm"
 msgstr "Larm"
 
-#: victron.cpp:96
+#: victron.cpp:98
 msgid "Not heard yet"
 msgstr "Inte hörd än"
 
-#: victron.cpp:97
+#: victron.cpp:99
 msgid "No signal"
 msgstr "Ingen signal"
 
-#: victron.cpp:98
+#: victron.cpp:100
 msgid "Wrong key"
 msgstr "Fel nyckel"
 
-#: victron.cpp:99
+#: victron.cpp:101
 msgid "Type not supported"
 msgstr "Typen stöds inte"
 
-#: victron.cpp:100
+#: victron.cpp:102
 msgid "OK"
 msgstr "OK"
+
+#: web.cpp:225
+msgid "Log in"
+msgstr "Logga in"
+
+#: web.cpp:246
+msgid "Too many attempts - wait a moment"
+msgstr "För många försök - vänta en stund"
+
+#: web.cpp:256
+msgid "Wrong password"
+msgstr "Fel lösenord"
+
+#: web.cpp:670
+msgid "(log is empty)"
+msgstr "(loggen är tom)"
+
+#: web.cpp:681
+msgid "No card mounted (Settings -> SD card)"
+msgstr "Inget kort monterat (Inställningar -> SD-kort)"
+
+#: web.cpp:708
+msgid "Files on the card"
+msgstr "Filer på kortet"
+
+#: web.cpp:722
+msgid "back"
+msgstr "tillbaka"
+
+#: web_page.h:142 web_page.h:291
+msgid "Update"
+msgstr "Uppdatera"
+
+#: web_page.h:143
+msgid "No answer, retrying"
+msgstr "Inget svar, försöker igen"
+
+#: web_page.h:143
+msgid "Connecting…"
+msgstr "Ansluter…"
+
+#, c-format
+#: web_page.h:145
+msgid "Offline · data %s old"
+msgstr "Offline · data %s gammal"
+
+#: web_page.h:146
+msgid "Connected"
+msgstr "Ansluten"
+
+#: web_page.h:166
+msgid "Battery (%)"
+msgstr "Batteri (%)"
+
+#, c-format
+#: web_page.h:166
+msgid "Max %s Wh per hour"
+msgstr "Max %s Wh per timme"
+
+#: web_page.h:194
+msgid "Log"
+msgstr "Logg"
+
+#: web_page.h:194
+msgid "Sea"
+msgstr "Vatten"
+
+#: web_page.h:195
+msgid "Boat"
+msgstr "Båt"
+
+#: web_page.h:197
+msgid "Coolant"
+msgstr "Kylvätska"
+
+#, c-format
+#: web_page.h:198
+msgid "Engine: %s"
+msgstr "Motor: %s"
+
+#, c-format
+#: web_page.h:211
+msgid "%s left"
+msgstr "%s kvar"
+
+#: web_page.h:213
+msgid "No battery data"
+msgstr "Ingen batteridata"
+
+#, c-format
+#: web_page.h:217
+msgid "today %s kWh"
+msgstr "idag %s kWh"
+
+#: web_page.h:223
+msgid "Temperatures"
+msgstr "Temperaturer"
+
+#: web_page.h:232
+msgid "Last 10 minutes"
+msgstr "Senaste 10 minuterna"
+
+#, c-format
+#: web_page.h:238
+msgid "H %s° · L %s°"
+msgstr "Max %s° · Min %s°"
+
+#, c-format
+#: web_page.h:238
+msgid "Feels %s°"
+msgstr "Känns som %s°"
+
+#, c-format
+#: web_page.h:238
+msgid "humidity %s"
+msgstr "luftfuktighet %s"
+
+#, c-format
+#: web_page.h:238
+msgid "wind %s m/s"
+msgstr "vind %s m/s"
+
+#: web_page.h:241
+msgid "Loading weather…"
+msgstr "Hämtar väder…"
+
+#: web_page.h:245
+msgid "No Victron devices added"
+msgstr "Inga Victron-enheter tillagda"
+
+#: web_page.h:251
+msgid "Relays"
+msgstr "Reläer"
+
+#: web_page.h:251 web_page.h:253 web_page.h:255
+msgid "ON"
+msgstr "PÅ"
+
+#: web_page.h:251 web_page.h:253 web_page.h:255
+msgid "OFF"
+msgstr "AV"
+
+#: web_page.h:255
+msgid "Schedules"
+msgstr "Scheman"
+
+#: web_page.h:255
+msgid "Back on schedule"
+msgstr "Tillbaka till schemat"
+
+#: web_page.h:259
+msgid "Board battery"
+msgstr "Kortets batteri"
+
+#: web_page.h:259
+msgid "charging or full"
+msgstr "laddar eller fullt"
+
+#: web_page.h:259
+msgid "running on battery"
+msgstr "går på batteri"
+
+#: web_page.h:259
+msgid "on external power"
+msgstr "på extern ström"
+
+#: web_page.h:262
+msgid "every 30 s"
+msgstr "var 30:e s"
+
+#: web_page.h:262
+msgid "every 2 minutes"
+msgstr "varannan minut"
+
+#: web_page.h:263
+msgid "files"
+msgstr "filer"
+
+#: web_page.h:263
+msgid "Log out"
+msgstr "Logga ut"
+
+#: web_page.h:265
+msgid "Updates"
+msgstr "Uppdatering"
+
+#, c-format
+#: web_page.h:265
+msgid "Updated %s"
+msgstr "Uppdaterad %s"
+
+#: web_page.h:265
+msgid "Every 30 s while the page is in use, every 2 minutes after 2 minutes without use. Update fetches at once."
+msgstr "Var 30:e s medan sidan används, varannan minut efter 2 minuter utan användning. Uppdatera hämtar direkt."
+
+#: web_page.h:266
+msgid "Board"
+msgstr "Enhet"
+
+#, c-format
+#: web_page.h:266
+msgid "up %s"
+msgstr "igång %s"
+
+#: web_page.h:267
+msgid "Source"
+msgstr "Källkod"
+
+#: web_page.h:268
+msgid "License"
+msgstr "Licens"
+
+#: web_page.h:268
+msgid "Written with the help of Claude (Anthropic)"
+msgstr "Skriven med hjälp av Claude (Anthropic)"
+
+#, c-format
+#: web_page.h:271
+msgid "%s days"
+msgstr "%s dagar"
+
+#, c-format
+#: web_page.h:289
+msgid "Values from %s, loading…"
+msgstr "Värden från %s, hämtar…"

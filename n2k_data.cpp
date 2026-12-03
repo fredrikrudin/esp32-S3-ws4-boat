@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.0
+// esp32-S3-ws4-boat v1.1.0
 // n2k_data.cpp
 #include "n2k_data.h"
 #define N_(s) s  // marks text for translation (tools/i18n.py); it is translated where it is shown
@@ -235,7 +235,7 @@ static int addTank(uint8_t ft, uint8_t inst, const char *defName, bool configure
   n2kSettingsApplyTankName(t);              // NVS override, if any
   __sync_synchronize();
   s_tankCount = i + 1;                      // publish only when fully written
-  s_tankVer++;
+  s_tankVer = s_tankVer + 1;
   return i;
 }
 
@@ -248,7 +248,7 @@ int n2kTankFindOrAdd(uint8_t ft, uint8_t inst) {
 int n2kTankCount() { return s_tankCount; }
 N2kTank *n2kTankAt(int i) { return (i >= 0 && i < s_tankCount) ? &s_tanks[i] : nullptr; }
 uint32_t n2kTankListVersion() { return s_tankVer; }
-void n2kTankTouch() { s_tankVer++; }
+void n2kTankTouch() { s_tankVer = s_tankVer + 1; }
 
 void n2kDataInit() {
   s_chCount = 0; s_seenCount = 0; s_tankCount = 0;

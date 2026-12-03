@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.0
+// esp32-S3-ws4-boat v1.1.0
 // n2k_settings.cpp
 #include <Preferences.h>
 #include "n2k_settings.h"
@@ -31,7 +31,7 @@ void n2kSettingsLoad() {
   if (p.getBytesLength("tnames") == sizeof(s_tn)) p.getBytes("tnames", s_tn, sizeof(s_tn));
   p.end();
   strlcpy(n2kSettings.engName, nm.c_str(), sizeof(n2kSettings.engName));
-  s_ver++;
+  s_ver = s_ver + 1;
 }
 
 void n2kSetEngine(uint8_t instance, const char *name, uint8_t source) {
@@ -39,7 +39,7 @@ void n2kSetEngine(uint8_t instance, const char *name, uint8_t source) {
   n2kSettings.engSource   = source;
   if (name && *name) strlcpy(n2kSettings.engName, name, sizeof(n2kSettings.engName));
   s_dirtyEngine = true;
-  s_ver++;
+  s_ver = s_ver + 1;
 }
 
 void n2kSetTwin(bool twin, const char *portName, const char *stbdName) {
@@ -47,7 +47,7 @@ void n2kSetTwin(bool twin, const char *portName, const char *stbdName) {
   if (portName && *portName) strlcpy(n2kSettings.portName, portName, sizeof(n2kSettings.portName));
   if (stbdName && *stbdName) strlcpy(n2kSettings.stbdName, stbdName, sizeof(n2kSettings.stbdName));
   s_dirtyEngine = true;
-  s_ver++;
+  s_ver = s_ver + 1;
 }
 
 void n2kSetTankName(uint8_t ft, uint8_t inst, const char *name) {
