@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.2.0
+// esp32-S3-ws4-boat v1.2.1
 /* Two extras that use the TF card:
  *  - measurements as CSV (/data.csv), one line per interval, for graphing later
  *  - settings backup and restore (/settings.json), so a flash erase isn't fatal
@@ -185,6 +185,7 @@ bool settings_backup() {
   doc["battmode"] = feat_battmode ? 1 : 0;
   doc["battpct"] = batt_shutdown_pct;
   doc["serial"] = (bool)feat_serial;
+  doc["perflog"] = (bool)feat_perflog;
   doc["lang"] = ui_lang;
   n2kBackup(doc);  // engine choice, tank names, gauge ranges and limits
 
@@ -233,6 +234,7 @@ bool settings_restore() {
   prefs.putUChar("battmode", doc["battmode"] | 1);
   prefs.putUChar("battpct", doc["battpct"] | 20);
   prefs.putBool("serial", doc["serial"] | false);
+  prefs.putBool("perflog", doc["perflog"] | false);
   prefs.putString("lang", (const char *)(doc["lang"] | "en"));
 
   static AlarmCfg ac;
