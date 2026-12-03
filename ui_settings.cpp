@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.1.0
+// esp32-S3-ws4-boat v1.2.0
 /* Settings tab, in four pages: Connect (WiFi, web page, weather location),
    Sensors (RuuviTags, Victron, scan interval), NMEA 2000, and Device (language,
    display, SD card, power, starting screen, alarms, debug, about, system).

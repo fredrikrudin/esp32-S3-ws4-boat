@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.1.0
+// esp32-S3-ws4-boat v1.2.0
 /* Warnings and alarms that do not come from NMEA 2000: battery state of charge,
  * Victron devices, wind, WiFi, the board's own battery and the SD card.
  * Every check runs once a second and produces at most one message. The start page

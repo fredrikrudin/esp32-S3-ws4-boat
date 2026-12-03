@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.1.0
+// esp32-S3-ws4-boat v1.2.0
 /* Screenshot harness: the real UI code with example data, rendered by LVGL on a PC */
 #include "app.h"
 #include <sys/time.h>
@@ -60,7 +60,14 @@ void serln(const char *) {}
 void serial_apply() {}
 bool board_battery(float *v, int *p, bool *c) { *v = 4.12f; *p = 92; *c = false; return true; }
 const char *csv_status() { return "Not started"; }
-bool power_on_battery() { return false; }
+static bool shot_lipo = false;  // "lipo": as if running on the board's own battery
+bool power_on_battery() { return shot_lipo; }
+bool power_source_text(char *b, size_t n, bool *low) {
+  if (low) *low = false;
+  if (!shot_lipo) { snprintf(b, n, LV_SYMBOL_CHARGE " " EXT_POWER_TEXT); return false; }
+  snprintf(b, n, LV_SYMBOL_BATTERY_FULL " 88%%");
+  return true;
+}
 void power_set_saving(bool) {}
 void sd_card_info(char *o, size_t n) { strlcpy(o, "SDHC card, 212 MB used of 3781 MB", n); }
 static fs::FS fake_fs;
@@ -178,6 +185,11 @@ static void example_data() {
   const char *days[] = { "Fri", "Sat", "Sun" };
   int codes[] = { 61, 3, 0 };
   for (int i = 0; i < 3; i++) { strcpy(w.fc_day[i], days[i]); w.fc_code[i] = codes[i]; w.fc_max[i] = 14 - i; w.fc_min[i] = 6 - i; }
+  w.wind_dir = 225; w.today_code = 2; w.today_rain = 0; w.today_wind = 6; w.today_wdir = 225;
+  w.sunrise_min = 8 * 60 + 50; w.sunset_min = 14 * 60 + 39;
+  const float rain[] = { 3.4f, 0.3f, 0 }, wind[] = { 7, 5, 3 };
+  const int wdir[] = { 200, 270, 315 };
+  for (int i = 0; i < 3; i++) { w.fc_rain[i] = rain[i]; w.fc_wind[i] = wind[i]; w.fc_wdir[i] = wdir[i]; }
   g.weather_changed = true;
   /* Victron */
   struct { uint8_t type; const char *name; } dev[] = { { VIC_SOLAR, "SmartSolar 100/30" }, { VIC_BATTMON, "SmartShunt" },
@@ -281,6 +293,15 @@ int main(int argc, char **argv) {
     snprintf(p, sizeof(p), "%s/%s.raw", outdir, name);
     save(p);
   };
+  if (argc > 3 && !strcmp(argv[3], "lipo")) {  // the start page and screen saver on the LiPo
+    shot_lipo = true;
+    shot(tab_home, "home-lipo");
+    saver_show_now();
+    run_timers();
+    snprintf(p, sizeof(p), "%s/saver-lipo.raw", outdir);
+    save(p);
+    return 0;
+  }
   if (alarm_mode) {
     shot(tab_home, "home-alarm");
     shot(tab_engine, "engine-alarm");

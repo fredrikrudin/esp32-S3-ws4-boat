@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.1.0
+// esp32-S3-ws4-boat v1.2.0
 /* Start page (⌂ tab) for the boat:
  *
  *   +------------------------------------------------+
@@ -49,6 +49,7 @@
 /* ------------------------------------------------------------------ widgets */
 static lv_obj_t *hdr, *lbl_time, *lbl_date, *dot_n2k;
 static lv_obj_t *wifi_icon, *wifi_bar[4];
+static lv_obj_t *src_lbl, *wifi_box;  // what powers the board, just left of the WiFi indicator
 static lv_obj_t *banner, *lbl_banner, *lbl_banner_more;
 static lv_obj_t *c_depth, *v_depth, *u_depth, *t_depth_ref;
 static lv_obj_t *c_speed, *v_speed, *u_speed, *t_speed_ref, *l_speed_sub;
@@ -168,7 +169,7 @@ static void add_general_alarms() {
 /* WiFi indicator in the header: the WiFi symbol and four signal bars,
    grey with no bars lit when not connected (as on the caravan display) */
 static void make_wifi_indicator(lv_obj_t *parent) {
-  lv_obj_t *box = lv_obj_create(parent);
+  lv_obj_t *box = wifi_box = lv_obj_create(parent);
   lv_obj_remove_style_all(box);
   lv_obj_set_size(box, 52, 20);
   lv_obj_align(box, LV_ALIGN_RIGHT_MID, -58, 0);
@@ -191,6 +192,20 @@ static void make_wifi_indicator(lv_obj_t *parent) {
     lv_obj_set_style_bg_color(b, lv_color_hex(0x3A3A3A), 0);
     wifi_bar[i] = b;
   }
+}
+
+/* What powers the board: a flash and "12V" in grey on external power, a battery
+   and its charge in orange on the LiPo (red below 20 %) */
+static void update_power_source() {
+  char b[24];
+  bool low;
+  bool lipo = power_source_text(b, sizeof(b), &low);
+  if (strcmp(lv_label_get_text(src_lbl), b)) {
+    (lv_label_set_text)(src_lbl, b);  // a symbol and a number: not translated
+    lv_obj_update_layout(src_lbl);
+    lv_obj_align_to(src_lbl, wifi_box, LV_ALIGN_OUT_LEFT_MID, -8, 0);  // right next to the WiFi symbol
+  }
+  lv_obj_set_style_text_color(src_lbl, lv_color_hex(!lipo ? 0x9E9E9E : low ? 0xE74C3C : 0xF39C12), 0);
 }
 
 static void update_wifi_indicator() {
@@ -327,6 +342,7 @@ void build_home_tab() {
   lv_obj_t *n2k_txt = mk_label(hdr, UI_FONT_S, COL_TITLE, "N2K");
   lv_obj_align(n2k_txt, LV_ALIGN_RIGHT_MID, -20, 0);
   make_wifi_indicator(hdr);
+  src_lbl = mk_label(hdr, UI_FONT_S, 0x9E9E9E, "");
 
   /* ---- alarm banner, same place as the header */
   banner = lv_obj_create(t);
@@ -496,9 +512,19 @@ void home_timer_cb(lv_timer_t *t) {
 
   /* ---- time and date */
   format_local_time(tb, db);
+  {  /* no year in the header: it leaves room for the power symbol */
+    char *sp = strrchr(db, ' ');
+    if (sp && strlen(sp) == 5 && isdigit((unsigned char)sp[1])) *sp = 0;
+  }
   set_label(lbl_time, tb);
+  update_power_source();
   set_label(lbl_date, db);
   lv_obj_align_to(lbl_date, lbl_time, LV_ALIGN_OUT_RIGHT_BOTTOM, 10, -2);
+  lv_obj_update_layout(hdr);
+  if (lv_obj_get_x2(lbl_date) > lv_obj_get_x(src_lbl) - 8) {  // too long: leave the weekday out
+    const char *sp = strchr(db, ' ');
+    if (sp) set_label(lbl_date, sp + 1);
+  }
   lv_obj_set_style_bg_color(dot_n2k, n2kBusOk() ? lv_palette_main(LV_PALETTE_GREEN)
                                                 : lv_palette_main(LV_PALETTE_RED), 0);
   update_wifi_indicator();

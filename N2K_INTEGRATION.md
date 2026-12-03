@@ -1,4 +1,4 @@
-<!-- esp32-S3-ws4-boat v1.1.0 -->
+<!-- esp32-S3-ws4-boat v1.2.0 -->
 # NMEA 2000 in esp32-S3-ws4-boat
 
 How the NMEA 2000 part works: the on-board CAN transceiver, the PGNs that are
