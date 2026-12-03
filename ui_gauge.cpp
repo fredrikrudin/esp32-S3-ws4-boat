@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.0
+// esp32-S3-ws4-boat v1.1.0
 // ui_gauge.cpp
 #include <math.h>
 #include <stdio.h>

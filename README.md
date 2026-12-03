@@ -1,7 +1,7 @@
-<!-- esp32-S3-ws4-boat v1.0 -->
+<!-- esp32-S3-ws4-boat v1.1.0 -->
 # esp32-S3-ws4-boat
 
-**Version 1.0** - the first release. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+**Version 1.0.0** - the first release. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 [![CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE.md) Free for non-commercial use - see [License](#license). Written with the help of Claude (Anthropic's AI).
 
@@ -119,11 +119,11 @@ instance 0.
 ## Settings
 
 Settings has its own row of tabs, so no page is more than a couple of screens long.
-Each page is a column of cards.
+Each page is a column of cards that start folded: tap a card's heading to open it, tap again to fold it.
 
 | Page | Cards |
 |---|---|
-| **Connect** | **WiFi** (scan, password, status) &middot; **Web page** (run the server, name, password) &middot; **Weather location** |
+| **Connect** | **WiFi** (scan, password, status, up to 5 remembered networks, Leave) &middot; **Web page** (run the server, name, password) &middot; **Weather location** |
 | **Sensors** | **Temperature** (up to 3 RuuviTags) &middot; **Victron devices** (add, name, encryption key, live status) &middot; **Sensor scan interval** |
 | **NMEA 2000** | **NMEA 2000** (bus status, devices, gauge ranges and limits) &middot; **Engines** (twin engines) |
 | **Device** | **Language** (English, Svenska) &middot; **Display** (brightness, screen saver brightness) &middot; **SD card** (mount, eject, probe, logs, CSV, backup) &middot; **Power** (onboard LiPo, battery mode and its shutdown threshold) &middot; **Starting screen** &middot; **Alarms** &middot; **Debug** (serial monitor, performance log) &middot; **About** &middot; **System** (restart, shut down, full reset) |
@@ -137,8 +137,13 @@ board starts, in the size, colour and for the number of seconds you choose (0 sk
 
 **Running on the onboard battery**: with a LiPo in the board's connector and "Keep running on
 the battery" switched on under Settings → Device → Power, losing external power turns the
-display into a local instrument: WiFi off, Bluetooth listening once every 5 minutes, the screen dimmed until touched. At the
-threshold you set (20% by default) it closes the log, unmounts the card and sleeps.
+display into a local instrument: WiFi off, Bluetooth listening once every 6 minutes, the screen dimmed until touched. At the
+threshold you set (20% by default) it closes the log, unmounts the card and switches the
+battery power off. The charger's own status line tells the board when it is charging.
+
+**The power button** (BAT_PWR, on the side): on battery it switches the board on. A **double press**
+switches it off: on battery the power is cut, on USB power the board sleeps until the button is
+pressed again. A single press wakes the screen.
 
 **Screen saver**: after 30 s without touch, a 96-pixel clock and the battery state of charge
 on a dimmed screen - **except while the Engine tab is shown or an alarm is not yet
@@ -204,15 +209,27 @@ with the display firmware.
 
 - **lvgl 8.x**, with the `lv_conf.h` from Waveshare's examples (the gauges use `lv_meter`,
   which LVGL 9 no longer has); `lv_conf.example.h` shows the settings that matter
-- **GFX Library for Arduino** 1.6 or later recommended (Library Manager; tested to compile with 1.6.9).
-  Waveshare's bundled 1.5.3 works too, but it always takes 77 kB of internal RAM for the display's
-  bounce buffers; with 1.6 the firmware sets them to 10 lines and about 58 kB more is free. The
-  boot log says which: `Internal heap after display init: … (bounce buffers 10 lines)`.
+- **GFX Library for Arduino 1.6 or later** (Library Manager; tested with 1.6.9). Strongly
+  recommended over Waveshare's bundled 1.5.3, which always takes 77 kB of internal RAM for the
+  display's bounce buffers. With 1.6 the firmware sets them to 10 lines and about 58 kB more is
+  free. The boot log says which: `Internal heap after display init: … (bounce buffers 10 lines)`.
+
+  Measured on the board (esp32-s3-ws4-caravan-mini, from the boot log):
+
+  | | GFX 1.5.3 | GFX 1.6.9 |
+  |---|---|---|
+  | Internal RAM after display init | 174 kB | 232 kB |
+  | Free after WiFi connected | 45 kB | **104 kB** |
+  | Largest free block | 32 kB | **61 kB** |
+
+  More free internal RAM is what keeps the web server, Bluetooth and the weather lookups
+  reliable. If the picture ever shifts down after the update, see Troubleshooting.
 - **SensorLib** and **WS_CH32_IO**: the versions bundled with
   Waveshare's ESP32-S3-Touch-LCD-4 examples
   ([waveshareteam/ESP32-S3-Touch-LCD-4](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4), `examples/arduino/libraries`)
 - **ArduinoJson** v7
-- **NimBLE-Arduino** by h2zero, v2.x
+- **NimBLE-Arduino** by h2zero, 2.5.2 or later (tested with 2.5.2). Updating it replaces
+  `src/nimconfig.h`; the firmware needs nothing changed there
 - **NMEA2000** by Timo Lappalainen ([GitHub](https://github.com/ttlappalainen/NMEA2000), Library Manager: "NMEA2000-library")
 - **NMEA2000_esp32_twai** by Sergei Podshivalov ([GitHub](https://github.com/sergei/NMEA2000_esp32_twai), install as ZIP;
   the older `NMEA2000_esp32` does not build for the ESP32-S3)
@@ -239,11 +256,14 @@ In `lv_conf.h`:
 
 The version is `FW_VERSION` in `app.h`. It is shown under Settings → Device → About, on the
 web page and in the first log line, and every file carries it on its first line as a comment
-(`// esp32-S3-ws4-boat v1.0`). To change it everywhere at once:
+(`// esp32-S3-ws4-boat v1.0.0`). To change it everywhere at once:
 
 ```
-python3 tools/set_version.py 1.1
+python3 tools/set_version.py 1.0.1
 ```
+
+Versions are numbered **1.MINOR.PATCH**: fixes raise the last number (1.0.1, 1.0.2 ...),
+new features raise the middle one and reset the last (1.1.0, 1.2.0 ...).
 
 Run it without a number after adding a file, to tag the new file with the current version.
 Every change gets an entry in [CHANGELOG.md](CHANGELOG.md).
@@ -295,7 +315,7 @@ Flat folder: `app.h` holds shared configuration, types and declarations; each `.
 | `ble.cpp`, `ruuvi.cpp`, `victron.cpp` | Bluetooth scanning, RuuviTag and Victron decoding |
 | `ruuvi_hist.cpp` | Daily low and high per RuuviTag, 7 days, kept in flash |
 | `alarms.cpp` | Battery, Victron, wind, WiFi, LiPo and SD card warnings |
-| `power.cpp`, `sw6106.cpp` | Power saving, battery mode, performance log; power bank keep-alive |
+| `power.cpp` | Power saving, battery mode, the power button, performance log |
 | `watchdog.cpp` | Restarts the board if the main loop hangs, and logs where |
 | `sdlog.cpp`, `datalog.cpp` | Log, CSV measurements, settings backup |
 | `history.cpp`, `ui_history.cpp` | Energy history behind the Power tab |
@@ -328,7 +348,7 @@ Flat folder: `app.h` holds shared configuration, types and declarations; each `.
 - **Backlight** PWM comes from the CH32V003 and is inverted (0 = full, 255 = off); handled in `set_backlight()`.
 - **I2C** (touch, CH32V003, RTC) is on GPIO15/7.
 - **Victron:** enable *Instant readout via Bluetooth* in VictronConnect and copy the encryption key from *Product info*.
-- **Weather** uses plain HTTP: HTTPS needs more internal RAM than is free with WiFi, Bluetooth and the display running.
+- **Weather** uses plain HTTP. HTTPS needs about 40 kB of internal RAM in one piece, which GFX Library 1.5.3 leaves no room for; with 1.6 there is room (61 kB largest block), but plain HTTP works and keeps that memory for the rest.
 
 ## Troubleshooting
 

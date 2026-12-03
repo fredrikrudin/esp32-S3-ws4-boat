@@ -1,4 +1,4 @@
-// esp32-S3-ws4-boat v1.0
+// esp32-S3-ws4-boat v1.1.0
 // ui_tanks.cpp - Tanks tab, vertical "card" gauges
 //
 //   +-----------+   Coloured frame per fluid type (red on alarm)
